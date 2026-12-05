@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Otniel Galerie — Espace administrateur</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6EEE5}
+*{box-sizing:border-box}
+a{color:#6B3626;text-decoration:none}a:hover{color:#B8461A}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #B8461A;outline-offset:2px}
+button{font:inherit;cursor:pointer}
+.nav{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 14px;border:0;border-radius:12px;font-size:14px;font-weight:600;text-align:left;transition:background-color 160ms ease,color 160ms ease}
+.nav:hover{background:rgba(251,245,238,.08) !important}
+.badge{margin-left:auto;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:#E8955F;color:#2E150D;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.card{background:#fff;border:1px solid #EADBC8;border-radius:20px}
+.press{transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms ease}
+.press:active{transform:scale(.97)}
+.row{transition:background-color 140ms ease}
+.row:hover{background:#FBF5EE}
+.inp{font:inherit;font-size:15px;color:#3E1D13;background:#FBF5EE;border:1.5px solid #E5D4C2;border-radius:12px;padding:11px 14px;min-height:46px;width:100%}
+.inp:focus{outline:none;border-color:#B8461A;background:#fff}
+textarea.inp{min-height:110px;resize:vertical;line-height:1.6}
+.lbl{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:700;color:#6B3626}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{padding:12px 16px;text-align:left;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8A5A44;border-bottom:1px solid #EADBC8;white-space:nowrap}
+.tbl td{padding:12px 16px;border-bottom:1px solid #F3E9DE;vertical-align:middle}
+.sw{position:relative;width:44px;height:26px;border-radius:999px;border:0;transition:background-color 180ms ease;flex-shrink:0}
+.sw span{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform 220ms cubic-bezier(.23,1,.32,1)}
+.drw{animation:drw 320ms cubic-bezier(.32,.72,0,1) both}
+@keyframes drw{from{transform:translateX(40px);opacity:0}}
+.fade{animation:fade 220ms ease both}
+@keyframes fade{from{opacity:0}}
+.toast{animation:toast 360ms cubic-bezier(.23,1,.32,1) both}
+@keyframes toast{from{opacity:0;transform:translateY(12px)}}
+.pane{animation:pane 380ms cubic-bezier(.23,1,.32,1) both}
+@keyframes pane{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion: reduce){.drw,.fade,.toast,.pane{animation:none}.sw span,.press,.nav{transition:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6EEE5; color: #3E1D13; font-family: 'Manrope', system-ui, sans-serif; font-size: 15px; line-height: 1.55">
+
+<sc-if value="{{booting}}" hint-placeholder-val="{{ false }}"><div style="flex: 1; display: flex; align-items: center; justify-content: center; min-height: 100vh; color: #8A5A44; font-weight: 700">Chargement…</div></sc-if>
+<sc-if value="{{needLogin}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px; background: #2E150D">
+<div style="width: min(440px, 100%); background: #FBF5EE; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 40px 80px -40px rgba(0,0,0,.6)">
+<div style="display: flex; align-items: center; gap: 12px"><svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="#6B3626" stroke-width="14"></circle><circle cx="61" cy="39" r="8" fill="#B8461A"></circle></svg><span style="display: flex; flex-direction: column; line-height: 1"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 32px">Otniel</span><span style="margin-top: 5px; font-size: 9px; font-weight: 800; letter-spacing: .42em; color: #B8461A">ESPACE ADMINISTRATEUR</span></span></div>
+<h1 style="margin: 8px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 34px; line-height: 1.1">{{loginTitle}}</h1>
+<sc-if value="{{modeLogin}}" hint-placeholder-val="{{ true }}">
+<label class="lbl">E-mail<input class="inp" type="email" autocomplete="username" value="{{lg.email}}" onChange="{{lgEmail}}"></label>
+<label class="lbl">Mot de passe<input class="inp" type="password" autocomplete="current-password" value="{{lg.pass}}" onChange="{{lgPass}}" onKeyDown="{{lgKey}}"></label>
+<button type="button" class="press" onClick="{{doLogin}}" style="min-height: 52px; border: 0; border-radius: 999px; background: #B8461A; color: #fff; font-size: 14px; font-weight: 800; letter-spacing: .08em">{{loginBtn}}</button>
+<button type="button" onClick="{{goForgot}}" style="align-self: center; min-height: 44px; border: 0; background: none; color: #6B3626; font-size: 13px; font-weight: 700; text-decoration: underline">Mot de passe oublié ?</button>
+</sc-if>
+<sc-if value="{{modeForgot}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 14px; color: #7A4A38">Indiquez votre e-mail : vous recevrez un lien pour choisir un nouveau mot de passe.</p>
+<label class="lbl">E-mail<input class="inp" type="email" autocomplete="username" value="{{lg.email}}" onChange="{{lgEmail}}"></label>
+<button type="button" class="press" onClick="{{doForgot}}" style="min-height: 52px; border: 0; border-radius: 999px; background: #B8461A; color: #fff; font-size: 14px; font-weight: 800">Recevoir le lien</button>
+<button type="button" onClick="{{goLogin}}" style="align-self: center; min-height: 44px; border: 0; background: none; color: #6B3626; font-size: 13px; font-weight: 700; text-decoration: underline">Retour à la connexion</button>
+</sc-if>
+<sc-if value="{{modeReset}}" hint-placeholder-val="{{ false }}">
+<label class="lbl">Nouveau mot de passe (8 caractères minimum)<input class="inp" type="password" autocomplete="new-password" value="{{lg.pass}}" onChange="{{lgPass}}"></label>
+<button type="button" class="press" onClick="{{doReset}}" style="min-height: 52px; border: 0; border-radius: 999px; background: #B8461A; color: #fff; font-size: 14px; font-weight: 800">Enregistrer le mot de passe</button>
+</sc-if>
+<sc-if value="{{hasLgMsg}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 12px; background: {{lgMsgBg}}; color: {{lgMsgFg}}; font-size: 13px; font-weight: 600">{{lgMsg}}</p></sc-if>
+<a href="Main.dc.html" style="align-self: center; font-size: 13px; color: #8A5A44">← Retour au site</a>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{authed}}" hint-placeholder-val="{{ true }}">
+<aside style="flex: 1 1 250px; max-width: 280px; background: #2E150D; color: #FBF5EE; padding: 28px 16px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 0 10px">
+<svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="#FBF5EE" stroke-width="14"></circle><circle cx="61" cy="39" r="8" fill="#E8955F"></circle></svg>
+<span style="display: flex; flex-direction: column; line-height: 1"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px">Otniel</span><span style="margin-top: 5px; font-size: 9px; font-weight: 800; letter-spacing: .42em; color: #E8955F">ADMIN</span></span>
+</div>
+<nav aria-label="Menu administrateur" style="display: flex; flex-direction: column; gap: 4px">
+<button type="button" class="nav" onClick="{{goDash}}" aria-current="{{curDash}}" style="background: {{bgDash}}; color: {{fgDash}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Tableau de bord</button>
+<button type="button" class="nav" onClick="{{goProd}}" aria-current="{{curProd}}" style="background: {{bgProd}}; color: {{fgProd}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Œuvres &amp; boutique<span class="badge">{{prodCount}}</span></button>
+<button type="button" class="nav" onClick="{{goOrd}}" aria-current="{{curOrd}}" style="background: {{bgOrd}}; color: {{fgOrd}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Commandes<span class="badge">{{ordPending}}</span></button>
+<button type="button" class="nav" onClick="{{goMsg}}" aria-current="{{curMsg}}" style="background: {{bgMsg}}; color: {{fgMsg}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Messages &amp; RDV<span class="badge">{{msgUnread}}</span></button>
+<button type="button" class="nav" onClick="{{goNews}}" aria-current="{{curNews}}" style="background: {{bgNews}}; color: {{fgNews}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/></svg>Actualités</button>
+<button type="button" class="nav" onClick="{{goPhoto}}" aria-current="{{curPhoto}}" style="background: {{bgPhoto}}; color: {{fgPhoto}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg>Photographie</button>
+<button type="button" class="nav" onClick="{{goCli}}" aria-current="{{curCli}}" style="background: {{bgCli}}; color: {{fgCli}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>Clients</button>
+<button type="button" class="nav" onClick="{{goSet}}" aria-current="{{curSet}}" style="background: {{bgSet}}; color: {{fgSet}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Paramètres</button>
+</nav>
+<div style="margin-top: auto; padding: 16px; border-radius: 16px; background: rgba(251,245,238,.06); border: 1px solid rgba(251,245,238,.1)">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 40px; height: 40px; border-radius: 50%; background: #E8955F; color: #2E150D; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">SG</span><span style="line-height: 1.3"><span style="display: block; font-weight: 700; font-size: 14px">Sadia Guy Otniel</span><span style="display: block; font-size: 12px; color: rgba(251,245,238,.6); word-break: break-all">{{userEmail}}</span></span></div>
+<button type="button" onClick="{{logout}}" style="margin-top: 14px; width: 100%; min-height: 40px; border-radius: 10px; border: 0; background: rgba(251,245,238,.1); color: #FBF5EE; font-size: 13px; font-weight: 700">Se déconnecter</button>
+<a href="Main.dc.html" target="_blank" rel="noopener" style="margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; border-radius: 10px; border: 1px solid rgba(251,245,238,.2); color: #FBF5EE; font-size: 13px; font-weight: 700">Voir le site<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+</div>
+</aside>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<header style="padding: 20px 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid #EADBC8; background: rgba(246,238,229,.9)">
+<div><div style="font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #B8461A">{{kicker}}</div><h1 style="margin: 4px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 38px; line-height: 1.05">{{title}}</h1></div>
+<div style="display: flex; align-items: center; gap: 10px">
+<button type="button" class="press" onClick="{{refresh}}" aria-label="Actualiser les données" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #E5D4C2; background: #fff; color: #6B3626; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg></button>
+<button type="button" class="press" onClick="{{newProd}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #B8461A; color: #fff; font-size: 13px; font-weight: 800"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter une œuvre</button>
+</div>
+</header>
+
+<main style="flex: 1; padding: 32px 36px 64px">
+
+<sc-if value="{{isDash}}" hint-placeholder-val="{{ true }}">
+<div class="pane" style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div class="card" style="padding: 22px"><div style="font-size: 13px; font-weight: 700; color: #8A5A44">Ventes encaissées</div><div style="margin-top: 10px; font-family: 'Cormorant Garamond', serif; font-size: 38px; line-height: 1">{{kRevenue}}</div><div style="margin-top: 8px; font-size: 12px; color: #8A5A44">Commandes payées ou livrées (prix connus)</div></div>
+<div class="card" style="padding: 22px"><div style="font-size: 13px; font-weight: 700; color: #8A5A44">Commandes à traiter</div><div style="margin-top: 10px; font-family: 'Cormorant Garamond', serif; font-size: 38px; line-height: 1">{{ordPending}}</div><div style="margin-top: 8px; font-size: 12px; color: #8A5A44">Payées ou en préparation</div></div>
+<div class="card" style="padding: 22px"><div style="font-size: 13px; font-weight: 700; color: #8A5A44">Messages non lus</div><div style="margin-top: 10px; font-family: 'Cormorant Garamond', serif; font-size: 38px; line-height: 1">{{msgUnread}}</div><div style="margin-top: 8px; font-size: 12px; color: #8A5A44">Formulaire de contact</div></div>
+<div class="card" style="padding: 22px"><div style="font-size: 13px; font-weight: 700; color: #8A5A44">Rendez-vous à venir</div><div style="margin-top: 10px; font-family: 'Cormorant Garamond', serif; font-size: 38px; line-height: 1">{{rdvCount}}</div><div style="margin-top: 8px; font-size: 12px; color: #8A5A44">Visites de la galerie</div></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 18px 22px; border-radius: 18px; background: #FFF1E6; border: 1px solid #F4C9A8">
+<span style="width: 40px; height: 40px; border-radius: 12px; background: #B8461A; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
+<span style="flex: 1 1 300px"><strong>{{noPriceCount}} œuvres n'ont pas encore de prix.</strong> Elles s'affichent « Prix sur demande » dans la boutique.</span>
+<button type="button" class="press" onClick="{{showNoPrice}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #B8461A; background: #fff; color: #B8461A; font-size: 13px; font-weight: 800">Ajouter les prix</button>
+</div>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px">
+<div class="card" style="padding: 24px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 17px">Commandes des 6 derniers mois</h2><span style="font-size: 12px; color: #8A5A44">Toutes commandes</span></div>
+<div style="margin-top: 24px; height: 200px; display: flex; align-items: flex-end; gap: 18px; padding-bottom: 4px; border-bottom: 1px solid #EADBC8">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="6">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; height: 100%"><span style="font-size: 12px; font-weight: 800; color: #6B3626">{{b.v}}</span><span style="width: 100%; max-width: 56px; height: {{b.h}}; border-radius: 10px 10px 4px 4px; background: {{b.c}}"></span></div>
+</sc-for>
+</div>
+<div style="margin-top: 10px; display: flex; gap: 18px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="6"><span style="flex: 1; text-align: center; font-size: 12px; font-weight: 700; color: #8A5A44">{{b.m}}</span></sc-for>
+</div>
+</div>
+<div class="card" style="padding: 24px">
+<h2 style="margin: 0; font-size: 17px">Prochains rendez-vous</h2>
+<sc-if value="{{noRdv}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 0; color: #8A5A44; font-size: 14px">Aucun rendez-vous prévu. Ajoutez-en depuis « Messages &amp; RDV ».</p></sc-if>
+<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{rdvs}}" as="r" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 14px"><span style="width: 52px; flex-shrink: 0; padding: 6px 0; border-radius: 12px; background: #F3E7DA; text-align: center; line-height: 1.1"><span style="display: block; font-family: 'Cormorant Garamond', serif; font-size: 24px">{{r.d}}</span><span style="display: block; font-size: 10px; font-weight: 800; letter-spacing: .1em; color: #B8461A">{{r.mo}}</span></span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 700; font-size: 14px">{{r.name}}</span><span style="display: block; font-size: 12px; color: #8A5A44">{{r.h}} · {{r.why}}</span></span><span class="pill" style="background: {{r.sbg}}; color: {{r.sfg}}">{{r.st}}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px">
+<div class="card" style="padding: 8px 0 0">
+<div style="padding: 16px 24px 8px; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 17px">Dernières commandes</h2><button type="button" onClick="{{goOrd}}" style="border: 0; background: none; color: #B8461A; font-weight: 800; font-size: 13px; min-height: 44px">Tout voir →</button></div>
+<div style="overflow-x: auto"><table class="tbl"><tbody>
+<sc-for list="{{recent}}" as="o" hint-placeholder-count="4">
+<tr class="row"><td style="width: 64px"><img src="{{o.img}}" alt="" width="44" height="44" style="display: block; width: 44px; height: 44px; border-radius: 10px; object-fit: cover"></td><td><span style="display: block; font-weight: 700">{{o.item}}</span><span style="font-size: 12px; color: #8A5A44">{{o.ref}} · {{o.client}}</span></td><td style="white-space: nowrap; font-weight: 700">{{o.amount}}</td><td><span class="pill" style="background: {{o.sbg}}; color: {{o.sfg}}">{{o.st}}</span></td></tr>
+</sc-for>
+</tbody></table></div>
+</div>
+<div class="card" style="padding: 24px">
+<h2 style="margin: 0; font-size: 17px">Œuvres du carrousel de l'accueil</h2>
+<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{top}}" as="t" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 18px; font-family: 'Cormorant Garamond', serif; font-size: 20px; color: #B8461A">{{t.n}}</span><img src="{{t.img}}" alt="" width="42" height="42" style="width: 42px; height: 42px; border-radius: 10px; object-fit: cover"><span style="flex: 1; min-width: 0; font-weight: 700; font-size: 14px">{{t.name}}</span><span style="font-size: 13px; color: #8A5A44">{{t.v}}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isProd}}" hint-placeholder-val="{{ false }}">
+<div class="pane" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<label style="flex: 1 1 260px; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Rechercher une œuvre</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A5A44" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 14px; top: 14px"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="inp" type="search" placeholder="Rechercher une œuvre…" value="{{q}}" onChange="{{onQ}}" style="padding-left: 42px; background: #fff"></label>
+<div role="group" aria-label="Filtrer par catégorie" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
+<button type="button" class="press" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; font-size: 13px; font-weight: 700">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<div class="card" style="overflow-x: auto">
+<table class="tbl">
+<thead><tr><th>Œuvre</th><th>Catégorie</th><th>Statut</th><th>Prix</th><th>Accueil</th><th><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Actions</span></th></tr></thead>
+<tbody>
+<sc-for list="{{plist}}" as="p" hint-placeholder-count="8">
+<tr class="row">
+<td><span style="display: flex; align-items: center; gap: 14px"><img src="{{p.img}}" alt="" width="52" height="52" style="width: 52px; height: 52px; border-radius: 12px; object-fit: cover; flex-shrink: 0"><span><span style="display: block; font-weight: 700">{{p.name}}</span><span style="font-size: 12px; color: #8A5A44">Réf. {{p.ref}}</span></span></span></td>
+<td style="color: #6B3626">{{p.catLabel}}</td>
+<td><span class="pill" style="background: {{p.sbg}}; color: {{p.sfg}}">{{p.status}}</span></td>
+<td style="white-space: nowrap; font-weight: 700; color: {{p.pcolor}}">{{p.priceLabel}}</td>
+<td><button type="button" class="sw" onClick="{{p.toggleHome}}" aria-pressed="{{p.homeOn}}" aria-label="Afficher dans le carrousel de l'accueil" style="background: {{p.swbg}}"><span style="transform: {{p.swx}}"></span></button></td>
+<td style="text-align: right"><button type="button" class="press" onClick="{{p.edit}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #E5D4C2; background: #fff; color: #6B3626; font-size: 13px; font-weight: 800">Modifier</button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<sc-if value="{{pEmpty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 40px; text-align: center; color: #8A5A44">Aucune œuvre ne correspond à cette recherche.</p></sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isOrd}}" hint-placeholder-val="{{ false }}">
+<div class="pane" style="display: flex; flex-direction: column; gap: 20px">
+<div role="group" aria-label="Filtrer les commandes" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ofilters}}" as="f" hint-placeholder-count="5">
+<button type="button" class="press" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid {{f.bd}}; background: {{f.bg}}; color: {{f.fg}}; font-size: 13px; font-weight: 700">{{f.label}} · {{f.n}}</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start">
+<div class="card" style="overflow-x: auto">
+<table class="tbl">
+<thead><tr><th>Commande</th><th>Client</th><th>Montant</th><th>Statut</th></tr></thead>
+<tbody>
+<sc-for list="{{olist}}" as="o" hint-placeholder-count="6">
+<tr class="row" style="background: {{o.rowbg}}">
+<td><button type="button" onClick="{{o.open}}" style="border: 0; background: none; padding: 0; text-align: left; color: #3E1D13; display: flex; align-items: center; gap: 12px; min-height: 44px"><img src="{{o.img}}" alt="" width="44" height="44" style="width: 44px; height: 44px; border-radius: 10px; object-fit: cover"><span><span style="display: block; font-weight: 800">{{o.ref}}</span><span style="font-size: 12px; color: #8A5A44">{{o.date}} · {{o.item}}</span></span></button></td>
+<td><span style="display: block; font-weight: 600">{{o.client}}</span><span style="font-size: 12px; color: #8A5A44">{{o.city}}</span></td>
+<td style="white-space: nowrap; font-weight: 700">{{o.amount}}</td>
+<td><span class="pill" style="background: {{o.sbg}}; color: {{o.sfg}}">{{o.st}}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<sc-if value="{{noOrders}}" hint-placeholder-val="{{ false }}"><div class="card" style="padding: 40px; text-align: center; color: #8A5A44">Aucune commande pour le moment. Les commandes passées sur le site apparaîtront ici.</div></sc-if>
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ true }}">
+<div class="card" style="padding: 26px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div><div style="font-size: 12px; font-weight: 800; letter-spacing: .16em; color: #B8461A">COMMANDE {{sel.ref}}</div><div style="margin-top: 4px; font-family: 'Cormorant Garamond', serif; font-size: 30px; line-height: 1.1">{{sel.client}}</div></div><span class="pill" style="background: {{sel.sbg}}; color: {{sel.sfg}}">{{sel.st}}</span></div>
+<div style="margin-top: 18px; display: flex; flex-direction: column; gap: 10px"><sc-for list="{{sel.arts}}" as="a" hint-placeholder-count="1"><div style="display: flex; gap: 14px; align-items: center; padding: 12px; border-radius: 14px; background: #FBF5EE"><img src="{{a.img}}" alt="" width="56" height="56" style="width: 56px; height: 56px; border-radius: 12px; object-fit: cover"><span style="flex: 1"><span style="display: block; font-weight: 800">{{a.nom}}</span><span style="font-size: 13px; color: #8A5A44">{{a.detail}}</span></span><span style="font-weight: 800; font-size: 14px; white-space: nowrap">{{a.prix}}</span></div></sc-for><div style="display: flex; justify-content: space-between; padding: 4px 4px 0; font-weight: 800"><span>Total connu</span><span>{{sel.amount}}</span></div></div>
+<dl style="margin: 18px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; font-size: 14px">
+<dt style="color: #8A5A44">Téléphone</dt><dd style="margin: 0; font-weight: 700">{{sel.tel}}</dd>
+<dt style="color: #8A5A44">Livraison</dt><dd style="margin: 0; font-weight: 700">{{sel.ship}}</dd>
+<dt style="color: #8A5A44">Paiement</dt><dd style="margin: 0; font-weight: 700">{{sel.pay}}</dd>
+<dt style="color: #8A5A44">Adresse</dt><dd style="margin: 0; font-weight: 700">{{sel.adr}}</dd>
+<dt style="color: #8A5A44">E-mail</dt><dd style="margin: 0; font-weight: 700">{{sel.email}}</dd>
+<dt style="color: #8A5A44">Message</dt><dd style="margin: 0; font-weight: 700">{{sel.note}}</dd>
+<dt style="color: #8A5A44">Date</dt><dd style="margin: 0; font-weight: 700">{{sel.date}}</dd>
+</dl>
+<div style="margin-top: 20px; font-size: 13px; font-weight: 800">Changer le statut</div>
+<div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{selSteps}}" as="s" hint-placeholder-count="4">
+<button type="button" class="press" onClick="{{s.set}}" aria-pressed="{{s.on}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid {{s.bd}}; background: {{s.bg}}; color: {{s.fg}}; font-size: 13px; font-weight: 700">{{s.label}}</button>
+</sc-for>
+</div>
+<a href="{{sel.wa}}" target="_blank" rel="noopener" style="margin-top: 22px; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; border-radius: 999px; background: #25D366; color: #0B3D20; font-size: 14px; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Contacter le client sur WhatsApp</a>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isMsg}}" hint-placeholder-val="{{ false }}">
+<div class="pane" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 20px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div class="card" style="padding: 8px">
+<sc-for list="{{mlist}}" as="m" hint-placeholder-count="4">
+<button type="button" class="row" onClick="{{m.open}}" style="width: 100%; border: 0; border-radius: 14px; padding: 14px; background: {{m.bg}}; text-align: left; color: #3E1D13; display: flex; gap: 12px; align-items: flex-start">
+<span style="width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: {{m.dot}}; flex-shrink: 0"></span>
+<span style="flex: 1; min-width: 0"><span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 800">{{m.name}}</span><span style="font-size: 12px; color: #8A5A44">{{m.when}}</span></span><span style="display: block; margin-top: 2px; font-size: 12px; font-weight: 700; color: #B8461A">{{m.subject}}</span><span style="display: block; margin-top: 4px; font-size: 13px; color: #7A4A38; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.text}}</span></span>
+</button>
+</sc-for>
+</div>
+<div class="card" style="padding: 22px">
+<h2 style="margin: 0; font-size: 17px">Agenda des visites</h2>
+<div style="margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px"><input class="inp" type="text" placeholder="Nom du visiteur" aria-label="Nom du visiteur" value="{{rf.nom}}" onChange="{{rfNom}}"><input class="inp" type="tel" placeholder="Téléphone" aria-label="Téléphone" value="{{rf.tel}}" onChange="{{rfTel}}"><input class="inp" type="date" aria-label="Date" value="{{rf.date}}" onChange="{{rfDate}}"><input class="inp" type="text" placeholder="Heure (ex. 15 h 00)" aria-label="Heure" value="{{rf.heure}}" onChange="{{rfHeure}}"><input class="inp" type="text" placeholder="Motif de la visite" aria-label="Motif" value="{{rf.motif}}" onChange="{{rfMotif}}" style="grid-column: 1 / -1"><button type="button" class="press" onClick="{{addRdv}}" style="grid-column: 1 / -1; min-height: 44px; border: 0; border-radius: 999px; background: #6B3626; color: #FBF5EE; font-size: 13px; font-weight: 800">Ajouter le rendez-vous</button></div>
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{rdvs}}" as="r" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 50px; flex-shrink: 0; padding: 6px 0; border-radius: 12px; background: #F3E7DA; text-align: center; line-height: 1.1"><span style="display: block; font-family: 'Cormorant Garamond', serif; font-size: 22px">{{r.d}}</span><span style="display: block; font-size: 10px; font-weight: 800; color: #B8461A">{{r.mo}}</span></span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 700; font-size: 14px">{{r.name}}</span><span style="font-size: 12px; color: #8A5A44">{{r.h}}</span></span><sc-if value="{{r.pending}}" hint-placeholder-val="{{ true }}"><button type="button" class="press" onClick="{{r.confirm}}" style="min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: #6B3626; color: #FBF5EE; font-size: 12px; font-weight: 800">Confirmer</button></sc-if><sc-if value="{{r.done}}" hint-placeholder-val="{{ false }}"><span class="pill" style="background: #E3F3E8; color: #1E6B3A">Confirmé</span></sc-if><button type="button" onClick="{{r.remove}}" aria-label="Supprimer ce rendez-vous" style="width: 36px; height: 36px; border: 0; background: none; color: #C2412D; font-size: 18px; cursor: pointer">×</button></div>
+</sc-for>
+</div>
+</div>
+</div>
+<sc-if value="{{noMsgs}}" hint-placeholder-val="{{ false }}"><div class="card" style="padding: 40px; text-align: center; color: #8A5A44">Aucun message pour le moment. Les messages du formulaire Contact apparaîtront ici.</div></sc-if>
+<sc-if value="{{hasMsel}}" hint-placeholder-val="{{ true }}">
+<div class="card" style="padding: 30px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px"><div><div style="font-family: 'Cormorant Garamond', serif; font-size: 32px; line-height: 1.1">{{msel.name}}</div><div style="margin-top: 4px; font-size: 13px; color: #8A5A44">{{msel.tel}} · {{msel.when}}</div></div><span class="pill" style="align-self: flex-start; background: #F3E7DA; color: #6B3626">{{msel.subject}}</span></div>
+<p style="margin: 24px 0 0; padding: 20px; border-radius: 16px; background: #FBF5EE; font-size: 15px; line-height: 1.8; white-space: pre-line">{{msel.text}}</p>
+<div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px">
+<a href="{{msel.wa}}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #25D366; color: #0B3D20; font-size: 14px; font-weight: 800">Répondre sur WhatsApp</a>
+<a href="{{msel.tlink}}" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #E5D4C2; font-size: 14px; font-weight: 800">Appeler</a>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isNews}}" hint-placeholder-val="{{ false }}">
+<div class="pane" style="display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; align-items: start">
+<div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px">Nouvelle actualité</h2>
+<label class="lbl">Titre<input class="inp" type="text" value="{{nd.title}}" onChange="{{ndTitle}}" placeholder="Ex. : Exposition « Porteuses de lumière »"></label>
+<label class="lbl">Date de l'événement<input class="inp" type="date" value="{{nd.date}}" onChange="{{ndDate}}"></label>
+<label class="lbl">Photo (facultatif)<input class="inp" type="file" accept="image/*" onChange="{{ndFile}}" style="padding: 10px"></label><sc-if value="{{nd.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{nd.preview}}" alt="" style="width: 100%; max-height: 220px; object-fit: cover; border-radius: 14px"></sc-if>
+<label class="lbl">Texte<textarea class="inp" value="{{nd.text}}" onChange="{{ndText}}" placeholder="Racontez l'événement, la nouvelle collection…"></textarea></label>
+<sc-if value="{{ndErr}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 700; color: #C2412D">Ajoutez au moins un titre et un texte.</span></sc-if>
+<button type="button" class="press" onClick="{{publish}}" style="min-height: 52px; border: 0; border-radius: 999px; background: #B8461A; color: #fff; font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase">{{publishLabel}}</button>
+</div>
+<div class="card" style="padding: 24px">
+<h2 style="margin: 0; font-size: 17px">Actualités publiées</h2>
+<sc-if value="{{newsEmpty}}" hint-placeholder-val="{{ true }}"><p style="margin: 16px 0 0; padding: 28px; border-radius: 14px; background: #FBF5EE; text-align: center; color: #8A5A44; font-size: 14px">Aucune actualité pour le moment. La page Actualités du site affiche « Aucune actualité pour le moment ».</p></sc-if>
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{news}}" as="n" hint-placeholder-count="0">
+<div style="padding: 16px; border-radius: 14px; border: 1px solid #EADBC8"><div style="display: flex; justify-content: space-between; gap: 10px"><span style="font-weight: 800">{{n.title}}</span><span class="pill" style="background: #E3F3E8; color: #1E6B3A">En ligne</span></div><div style="margin-top: 4px; font-size: 12px; color: #8A5A44">{{n.date}}</div><p style="margin: 8px 0 0; font-size: 14px; color: #7A4A38">{{n.text}}</p><button type="button" onClick="{{n.remove}}" style="margin-top: 6px; min-height: 36px; border: 0; background: none; padding: 0; color: #C2412D; font-size: 13px; font-weight: 700">Retirer</button></div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isPhoto}}" hint-placeholder-val="{{ false }}">
+<div class="pane" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; padding: 28px; border-radius: 22px; background: #3E1D13; color: #FBF5EE">
+<span style="flex: 1 1 360px"><span style="display: block; font-size: 12px; font-weight: 800; letter-spacing: .2em; color: #E8955F">LANCEMENT DANS 3 MOIS</span><span style="display: block; margin-top: 8px; font-family: 'Cormorant Garamond', serif; font-size: 32px; line-height: 1.15">Les réservations de shootings s'ouvriront ici.</span><span style="display: block; margin-top: 8px; font-size: 14px; color: rgba(251,245,238,.7)">En attendant, retrouvez la liste des personnes qui veulent être prévenues.</span></span>
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 64px; line-height: 1">{{waitCount}}</span><span style="font-size: 13px; color: rgba(251,245,238,.7); max-width: 120px">personnes en liste d'attente</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start">
+<div class="card" style="overflow-x: auto"><table class="tbl"><thead><tr><th>Nom</th><th>Téléphone</th><th>Intérêt</th><th>Inscrit le</th></tr></thead><tbody>
+<sc-for list="{{wait}}" as="w" hint-placeholder-count="4"><tr class="row"><td style="font-weight: 700">{{w.name}}</td><td>{{w.tel}}</td><td>{{w.what}}</td><td style="color: #8A5A44">{{w.when}}</td></tr></sc-for>
+</tbody></table></div>
+<div class="card" style="padding: 24px">
+<h2 style="margin: 0; font-size: 17px">Formules et tarifs</h2>
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; padding: 14px; border-radius: 12px; background: #FBF5EE"><span style="font-weight: 700">Shooting artistique</span><span style="color: #B8461A; font-weight: 800">À définir</span></div>
+<div style="display: flex; justify-content: space-between; padding: 14px; border-radius: 12px; background: #FBF5EE"><span style="font-weight: 700">Photo en studio</span><span style="color: #B8461A; font-weight: 800">À définir</span></div>
+<div style="display: flex; justify-content: space-between; padding: 14px; border-radius: 12px; background: #FBF5EE"><span style="font-weight: 700">Soutien photo</span><span style="color: #B8461A; font-weight: 800">À définir</span></div>
+</div>
+<p style="margin: 14px 0 0; font-size: 13px; color: #8A5A44">Les tarifs saisis ici s'afficheront sur la page Photographie au lancement.</p>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isCli}}" hint-placeholder-val="{{ false }}">
+<div class="pane card" style="overflow-x: auto">
+<table class="tbl"><thead><tr><th>Client</th><th>Téléphone</th><th>Commune</th><th>Commandes</th><th>Dernier achat</th><th><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Contact</span></th></tr></thead><tbody>
+<sc-for list="{{clients}}" as="c" hint-placeholder-count="6">
+<tr class="row"><td><span style="display: flex; align-items: center; gap: 12px"><span style="width: 38px; height: 38px; border-radius: 50%; background: #F3E7DA; color: #6B3626; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">{{c.ini}}</span><span style="font-weight: 700">{{c.name}}</span></span></td><td>{{c.tel}}</td><td>{{c.city}}</td><td style="font-weight: 700">{{c.n}}</td><td style="color: #8A5A44">{{c.last}}</td><td style="text-align: right"><a href="{{c.wa}}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; background: #E9F9EF; color: #11703A; font-size: 13px; font-weight: 800">WhatsApp</a></td></tr>
+</sc-for>
+</tbody></table>
+</div>
+</sc-if>
+
+<sc-if value="{{isSet}}" hint-placeholder-val="{{ false }}">
+<div class="pane" style="display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; align-items: start">
+<div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px">Coordonnées affichées sur le site</h2>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+<label class="lbl">Téléphone<input class="inp" type="tel" value="+225 0584863213" readonly></label>
+<label class="lbl">WhatsApp<input class="inp" type="tel" value="+225 0584863213" readonly></label>
+<label class="lbl">E-mail<input class="inp" type="email" placeholder="À compléter" readonly></label>
+<label class="lbl">Adresse de l'atelier<input class="inp" type="text" placeholder="À compléter" readonly></label>
+<label class="lbl">Page Facebook<input class="inp" type="url" value="web.facebook.com/otnieldesigner01" readonly></label>
+<label class="lbl">Compte TikTok<input class="inp" type="text" value="@otnielgalerie.03" readonly></label>
+</div>
+<label class="lbl">Message de rendez-vous WhatsApp<input class="inp" type="text" value="Bonjour OTNIEL GALERIE, je veux prendre rendez-vous" readonly></label>
+<p style="margin: 0; font-size: 13px; color: #8A5A44">Ces coordonnées sont intégrées au site. Pour les modifier, contactez ZEMA Technologies.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div class="card" style="padding: 24px">
+<h2 style="margin: 0; font-size: 17px">Comptes administrateurs</h2>
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 38px; height: 38px; border-radius: 50%; background: #E8955F; color: #2E150D; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">SG</span><span style="flex: 1"><span style="display: block; font-weight: 700">Sadia Guy Otniel</span><span style="font-size: 12px; color: #8A5A44">Accès complet</span></span><span class="pill" style="background: #3E1D13; color: #FBF5EE">Propriétaire</span></div>
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 38px; height: 38px; border-radius: 50%; background: #F3E7DA; color: #6B3626; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">+</span><span style="flex: 1"><span style="display: block; font-weight: 700">Collaborateur</span><span style="font-size: 12px; color: #8A5A44">Commandes et messages uniquement</span></span><button type="button" class="press" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #E5D4C2; background: #fff; color: #6B3626; font-size: 12px; font-weight: 800">Inviter</button></div>
+</div>
+</div>
+<div class="card" style="padding: 24px">
+<h2 style="margin: 0; font-size: 17px">Moyens de paiement actifs</h2>
+<div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 700"><span style="padding: 6px 12px; border-radius: 999px; background: #FF7900; color: #fff">Orange Money</span><span style="padding: 6px 12px; border-radius: 999px; background: #FFCB05; color: #3E1D13">MTN MoMo</span><span style="padding: 6px 12px; border-radius: 999px; background: #0066B3; color: #fff">Moov</span><span style="padding: 6px 12px; border-radius: 999px; background: #1DC8F2; color: #06303B">Wave</span><span style="padding: 6px 12px; border-radius: 999px; background: #3E1D13; color: #FBF5EE">Carte bancaire</span></div>
+</div>
+</div>
+</div>
+</sc-if>
+
+</main>
+</div>
+
+</sc-if>
+
+<sc-if value="{{drawerOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 50; display: flex; justify-content: flex-end">
+<button type="button" class="fade" onClick="{{closeDrawer}}" aria-label="Fermer" style="position: absolute; inset: 0; border: 0; background: rgba(46,21,13,.45)"></button>
+<div class="drw" role="dialog" aria-modal="true" aria-label="{{dTitle}}" style="position: relative; width: min(520px, 100%); height: 100%; overflow-y: auto; background: #fff; padding: 28px; display: flex; flex-direction: column; gap: 18px; box-shadow: -30px 0 60px -30px rgba(46,21,13,.5)">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 32px">{{dTitle}}</h2><button type="button" onClick="{{closeDrawer}}" aria-label="Fermer" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #E5D4C2; background: #fff; color: #6B3626; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+<div style="display: flex; gap: 10px">
+<sc-if value="{{dHasImg}}" hint-placeholder-val="{{ true }}"><img src="{{d.img}}" alt="" width="96" height="96" style="width: 96px; height: 96px; border-radius: 14px; object-fit: cover"></sc-if>
+<label style="position: relative; width: 96px; height: 96px; border: 2px dashed #DCC7B2; border-radius: 14px; background: #FBF5EE; color: #8A5A44; font-size: 12px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; text-align: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{{photoLabel}}<input type="file" accept="image/*" onChange="{{dFile}}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label>
+</div>
+<label class="lbl">Nom de l'œuvre<input class="inp" type="text" value="{{d.name}}" onChange="{{dName}}" placeholder="Ex. : Porteuse kente"></label>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px">
+<label class="lbl">Catégorie<select class="inp" value="{{d.cat}}" onChange="{{dCat}}"><option value="lamp">Lampe</option><option value="sculpt">Statue</option><option value="mask">Masque</option><option value="fig">Figurines</option><option value="floor">Lampadaire</option><option value="meuble">Mobilier &amp; déco</option></select></label>
+<label class="lbl">Statut<select class="inp" value="{{d.status}}" onChange="{{dStatus}}"><option>Pièce unique</option><option>Édition limitée</option><option>Sur commande</option><option>Réservée</option><option>Vendue</option></select></label>
+</div>
+<label class="lbl">Prix (FCFA)<input class="inp" type="number" inputmode="numeric" min="0" step="1000" value="{{d.price}}" onChange="{{dPrice}}" placeholder="Laisser vide = « Prix sur demande »"></label>
+<label class="lbl">Dimensions<input class="inp" type="text" value="{{d.dims}}" onChange="{{dDims}}" placeholder="Ex. : 1 m 70 de hauteur"></label>
+<label class="lbl">Description<textarea class="inp" value="{{d.desc}}" onChange="{{dDesc}}" placeholder="Matières, histoire de l'œuvre, entretien…"></textarea></label>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 14px; background: #FBF5EE">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span><span style="display: block; font-weight: 700; font-size: 14px">Carrousel de l'accueil</span><span style="font-size: 12px; color: #8A5A44">L'œuvre tourne dans la galerie 3D</span></span><button type="button" class="sw" onClick="{{dHome}}" aria-pressed="{{dHomeOn}}" aria-label="Carrousel de l'accueil" style="background: {{dHomeBg}}"><span style="transform: {{dHomeX}}"></span></button></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span><span style="display: block; font-weight: 700; font-size: 14px">Pièce maîtresse</span><span style="font-size: 12px; color: #8A5A44">Mise en avant en haut de la boutique</span></span><button type="button" class="sw" onClick="{{dFeat}}" aria-pressed="{{dFeatOn}}" aria-label="Pièce maîtresse" style="background: {{dFeatBg}}"><span style="transform: {{dFeatX}}"></span></button></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span><span style="display: block; font-weight: 700; font-size: 14px">Visible dans la boutique</span><span style="font-size: 12px; color: #8A5A44">Désactivez pour masquer l’œuvre sans la supprimer</span></span><button type="button" class="sw" onClick="{{dVis}}" aria-pressed="{{dVisOn}}" aria-label="Visible dans la boutique" style="background: {{dVisBg}}"><span style="transform: {{dVisX}}"></span></button></div>
+</div>
+<sc-if value="{{dErr}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 700; color: #C2412D">Indiquez le nom de l'œuvre.</span></sc-if>
+<div style="margin-top: auto; display: flex; gap: 10px; padding-top: 8px">
+<button type="button" class="press" onClick="{{closeDrawer}}" style="flex: 1; min-height: 52px; border-radius: 999px; border: 1.5px solid #E5D4C2; background: #fff; color: #6B3626; font-size: 14px; font-weight: 800">Annuler</button>
+<button type="button" class="press" onClick="{{saveDrawer}}" style="flex: 2; min-height: 52px; border: 0; border-radius: 999px; background: #B8461A; color: #fff; font-size: 14px; font-weight: 800">{{saveLabel}}</button>
+</div>
+<sc-if value="{{dCanDelete}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{dDelete}}" style="align-self: center; min-height: 44px; border: 0; background: none; color: #C2412D; font-size: 13px; font-weight: 700">Supprimer définitivement cette œuvre</button></sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+<div class="toast" role="status" style="position: fixed; left: 50%; bottom: 28px; z-index: 60; margin-left: -170px; width: 340px; padding: 14px 18px; border-radius: 16px; background: #2E150D; color: #FBF5EE; display: flex; align-items: center; gap: 12px; box-shadow: 0 24px 48px -16px rgba(46,21,13,.55)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8955F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span style="font-size: 14px; font-weight: 600">{{toast}}</span></div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      auth: 'boot', mode: 'login', lg: { email: '', pass: '' }, lgMsg: '', lgOk: false, busy: false, user: null,
+      tab: 'dash', fcat: 'all', q: '', drawer: null, d: null, dErr: false, dFile: null,
+      of: 'all', osel: null, msel: null,
+      prods: [], orders: [], msgs: [], rdv: [], news: [], wait: [],
+      nd: { title: '', date: '', text: '', file: null, preview: '' }, ndErr: false,
+      rf: { nom: '', tel: '', date: '', heure: '', motif: '' },
+      toast: ''
+    };
+  }
+  db() { return adminDb(); }
+  componentDidMount() {
+    const c = this.db();
+    if (!c) { this.setState({ auth: 'out', lgMsg: 'Configuration Supabase manquante (variables d’environnement).' }); return; }
+    c.auth.getSession().then(({ data }) => this.onSession(data.session));
+    const sub = c.auth.onAuthStateChange((ev, session) => {
+      if (ev === 'PASSWORD_RECOVERY') { this.setState({ auth: 'out', mode: 'reset', lgMsg: '' }); return; }
+      if (ev === 'SIGNED_OUT') this.setState({ auth: 'out', user: null });
+      if (ev === 'SIGNED_IN' && this.state.mode !== 'reset') this.onSession(session);
+    });
+    this.unsub = () => sub.data.subscription.unsubscribe();
+  }
+  componentWillUnmount() { if (this.unsub) this.unsub(); clearTimeout(this._t); }
+  onSession(session) {
+    if (this.state.mode === 'reset') return;
+    if (!session) { this.setState({ auth: 'out' }); return; }
+    this.setState({ auth: 'in', user: session.user });
+    this.loadAll();
+  }
+  flash(t) { this.setState({ toast: t }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2800); }
+  fail(e) { this.flash('Erreur : ' + ((e && e.message) || 'action impossible')); }
+  async loadAll() {
+    const c = this.db();
+    const [o, cm, m, r, a, w] = await Promise.all([
+      c.from('oeuvres').select('*').order('ordre', { ascending: true }),
+      c.from('commandes').select('*').order('created_at', { ascending: false }),
+      c.from('messages').select('*').order('created_at', { ascending: false }),
+      c.from('rendez_vous').select('*').order('date_rdv', { ascending: true }),
+      c.from('actualites').select('*').order('created_at', { ascending: false }),
+      c.from('liste_attente_photo').select('*').order('created_at', { ascending: false })
+    ]);
+    const err = [o, cm, m, r, a, w].find((x) => x.error);
+    if (err) {
+      const msg = err.error.message || '';
+      this.flash(/permission|policy|denied|row-level/i.test(msg) ? 'Ce compte n’est pas autorisé comme administrateur.' : 'Erreur de chargement : ' + msg);
+    }
+    this.setState({ prods: o.data || [], orders: cm.data || [], msgs: m.data || [], rdv: r.data || [], news: a.data || [], wait: w.data || [] });
+  }
+  async update(table, id, patch, key) {
+    const { error } = await this.db().from(table).update(patch).eq(key || 'id', id);
+    if (error) { this.fail(error); return false; }
+    return true;
+  }
+  renderVals() {
+    const s = this.state;
+    const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
+    const fdate = (d, opt) => d ? new Date(d.length === 10 ? d + 'T12:00:00' : d).toLocaleDateString('fr-FR', opt || { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+    const wa = (tel, txt) => 'https://wa.me/' + String(tel || '').replace(/[^0-9]/g, '') + (txt ? '?text=' + encodeURIComponent(txt) : '');
+    const v = {};
+
+    /* ---------- Connexion ---------- */
+    const lg = s.lg;
+    Object.assign(v, {
+      booting: s.auth === 'boot', needLogin: s.auth === 'out', authed: s.auth === 'in',
+      modeLogin: s.mode === 'login', modeForgot: s.mode === 'forgot', modeReset: s.mode === 'reset',
+      loginTitle: s.mode === 'reset' ? 'Nouveau mot de passe' : (s.mode === 'forgot' ? 'Mot de passe oublié' : 'Connexion'),
+      lg, lgEmail: (e) => this.setState({ lg: Object.assign({}, lg, { email: e.target.value }) }), lgPass: (e) => this.setState({ lg: Object.assign({}, lg, { pass: e.target.value }) }),
+      lgKey: (e) => { if (e.key === 'Enter') v.doLogin(); },
+      hasLgMsg: !!s.lgMsg, lgMsg: s.lgMsg, lgMsgBg: s.lgOk ? '#E3F3E8' : '#FDECEA', lgMsgFg: s.lgOk ? '#1E6B3A' : '#9B2C1F',
+      loginBtn: s.busy ? 'Connexion…' : 'Se connecter',
+      goForgot: () => this.setState({ mode: 'forgot', lgMsg: '' }), goLogin: () => this.setState({ mode: 'login', lgMsg: '' }),
+      doLogin: async () => {
+        if (!lg.email || !lg.pass) { this.setState({ lgMsg: 'Indiquez votre e-mail et votre mot de passe.', lgOk: false }); return; }
+        this.setState({ busy: true, lgMsg: '' });
+        const { error } = await this.db().auth.signInWithPassword({ email: lg.email.trim(), password: lg.pass });
+        this.setState({ busy: false, lgMsg: error ? 'E-mail ou mot de passe incorrect.' : '', lgOk: false, lg: Object.assign({}, lg, { pass: '' }) });
+      },
+      doForgot: async () => {
+        if (!lg.email) { this.setState({ lgMsg: 'Indiquez votre e-mail.', lgOk: false }); return; }
+        await this.db().auth.resetPasswordForEmail(lg.email.trim(), { redirectTo: window.location.origin + '/admin' });
+        this.setState({ lgMsg: 'Si ce compte existe, un e-mail vient de vous être envoyé.', lgOk: true });
+      },
+      doReset: async () => {
+        if ((lg.pass || '').length < 8) { this.setState({ lgMsg: 'Le mot de passe doit contenir au moins 8 caractères.', lgOk: false }); return; }
+        const { error } = await this.db().auth.updateUser({ password: lg.pass });
+        if (error) { this.setState({ lgMsg: 'Impossible d’enregistrer : ' + error.message, lgOk: false }); return; }
+        this.setState({ mode: 'login', lg: { email: lg.email, pass: '' }, lgMsg: '' });
+        const { data } = await this.db().auth.getSession(); this.onSession(data.session);
+      },
+      logout: async () => { await this.db().auth.signOut(); this.setState({ auth: 'out', mode: 'login' }); },
+      refresh: () => { this.loadAll(); this.flash('Données actualisées'); },
+      userEmail: (s.user && s.user.email) || ''
+    });
+
+    /* ---------- Navigation ---------- */
+    const tabs = { dash: ['Bienvenue', 'Tableau de bord'], prod: ['Catalogue', 'Œuvres & boutique'], ord: ['Ventes', 'Commandes'], msg: ['Relation client', 'Messages & rendez-vous'], news: ['Contenu', 'Actualités'], photo: ['Studio', 'Photographie'], cli: ['Relation client', 'Clients'], set: ['Site', 'Paramètres'] };
+    v.kicker = tabs[s.tab][0]; v.title = tabs[s.tab][1];
+    const keys = { Dash: 'dash', Prod: 'prod', Ord: 'ord', Msg: 'msg', News: 'news', Photo: 'photo', Cli: 'cli', Set: 'set' };
+    Object.keys(keys).forEach((k) => { const on = s.tab === keys[k]; v['go' + k] = () => this.setState({ tab: keys[k] }); v['is' + k] = on; v['cur' + k] = on ? 'page' : 'false'; v['bg' + k] = on ? '#FBF5EE' : 'transparent'; v['fg' + k] = on ? '#2E150D' : 'rgba(251,245,238,.78)'; });
+
+    /* ---------- Données ---------- */
+    const STL = { nouvelle: ['Nouvelle', '#FFF1E0', '#9A4A06'], payee: ['Payée', '#E7F0FF', '#1D4ED8'], prep: ['En préparation', '#F3E7DA', '#6B3626'], livree: ['Livrée', '#E3F3E8', '#1E6B3A'], annulee: ['Annulée', '#F3ECEC', '#7A3B3B'] };
+    const prodStatus = (p) => p.statut === 'vendue' ? 'Vendue' : (p.statut === 'reservee' ? 'Réservée' : (p.badge || 'Pièce unique'));
+    const PST = { 'Pièce unique': ['#F3E7DA', '#6B3626'], 'Édition limitée': ['#E3F3E8', '#1E6B3A'], 'Sur commande': ['#EEF0FF', '#3B3FA8'], 'Réservée': ['#FFF1E0', '#9A4A06'], 'Vendue': ['#F1ECEA', '#6E5A52'] };
+    const ordView = (o) => {
+      const arts = Array.isArray(o.articles) ? o.articles : [];
+      const st = STL[o.statut] || STL.nouvelle;
+      return {
+        ref: o.ref, client: o.client_nom, city: o.livraison === 'pickup' ? 'Retrait à la galerie' : (o.commune || ''), tel: o.client_tel, email: o.client_email || '—',
+        ship: o.livraison === 'pickup' ? 'Retrait à la galerie' : 'Livraison à domicile', adr: o.livraison === 'pickup' ? '—' : [o.commune, o.adresse].filter(Boolean).join(', ') || '—',
+        pay: o.paiement || '—', note: o.note || '—', date: fdate(o.created_at),
+        item: arts.length ? arts[0].nom + (arts.length > 1 ? ' + ' + (arts.length - 1) : '') : '—', img: (arts[0] && arts[0].img) || '',
+        arts: arts.map((a) => ({ nom: a.nom, detail: a.detail || '', img: a.img || '', prix: a.prix ? fmt(a.prix) : 'Sur demande' })),
+        amount: o.total_connu ? fmt(o.total_connu) + (arts.some((a) => !a.prix) ? ' + devis' : '') : 'Sur devis',
+        st: st[0], sbg: st[1], sfg: st[2],
+        wa: wa(o.client_tel, 'Bonjour ' + String(o.client_nom).split(' ')[0] + ', Otniel Galerie au sujet de votre commande ' + o.ref + '.')
+      };
+    };
+
+    /* ---------- Tableau de bord ---------- */
+    const pending = s.orders.filter((o) => ['nouvelle', 'payee', 'prep'].indexOf(o.statut) >= 0).length;
+    const noPrice = s.prods.filter((p) => !p.prix).length;
+    const revenue = s.orders.filter((o) => o.statut === 'payee' || o.statut === 'livree').reduce((a, o) => a + (o.total_connu || 0), 0);
+    const now = new Date();
+    const months = [];
+    for (let i = 5; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push({ y: d.getFullYear(), m: d.getMonth(), label: d.toLocaleDateString('fr-FR', { month: 'short' }) }); }
+    const counts = months.map((mm) => s.orders.filter((o) => { const d = new Date(o.created_at); return d.getFullYear() === mm.y && d.getMonth() === mm.m && o.statut !== 'annulee'; }).length);
+    const max = Math.max(1, ...counts);
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const upcoming = s.rdv.filter((r) => new Date(r.date_rdv + 'T23:59:59') >= today);
+    const rdvView = (r) => ({
+      d: fdate(r.date_rdv, { day: '2-digit' }), mo: fdate(r.date_rdv, { month: 'short' }).toUpperCase(), name: r.nom, h: [fdate(r.date_rdv, { weekday: 'long' }), r.heure].filter(Boolean).join(' · '), why: r.motif || 'Visite',
+      st: r.confirme ? 'Confirmé' : 'À confirmer', sbg: r.confirme ? '#E3F3E8' : '#FFF1E0', sfg: r.confirme ? '#1E6B3A' : '#9A4A06', pending: !r.confirme, done: r.confirme,
+      confirm: async () => { if (await this.update('rendez_vous', r.id, { confirme: true })) { this.setState({ rdv: s.rdv.map((x) => x.id === r.id ? Object.assign({}, x, { confirme: true }) : x) }); this.flash('Rendez-vous confirmé avec ' + r.nom); } },
+      remove: async () => { if (!window.confirm('Supprimer le rendez-vous de ' + r.nom + ' ?')) return; const { error } = await this.db().from('rendez_vous').delete().eq('id', r.id); if (error) return this.fail(error); this.setState({ rdv: s.rdv.filter((x) => x.id !== r.id) }); }
+    });
+    Object.assign(v, {
+      prodCount: s.prods.length, ordPending: pending, msgUnread: s.msgs.filter((m) => !m.lu).length, rdvCount: upcoming.length,
+      noPriceCount: noPrice, kRevenue: fmt(revenue),
+      showNoPrice: () => this.setState({ tab: 'prod', fcat: 'noprice', q: '' }),
+      bars: months.map((mm, i) => ({ m: mm.label, v: counts[i], h: Math.max(4, Math.round(counts[i] / max * 170)) + 'px', c: i === 5 ? '#B8461A' : '#E8C3A6' })),
+      recent: s.orders.slice(0, 5).map(ordView),
+      top: s.prods.filter((p) => p.accueil).slice(0, 6).map((p, i) => ({ n: i + 1, name: p.nom, img: p.image_url, v: p.prix ? fmt(p.prix) : 'Prix à définir' })),
+      rdvs: upcoming.map(rdvView), noRdv: upcoming.length === 0
+    });
+
+    /* ---------- Œuvres ---------- */
+    const catDefs = [['all', 'Toutes'], ['lamp', 'Lampes'], ['sculpt', 'Statues'], ['mask', 'Masques'], ['fig', 'Figurines'], ['floor', 'Lampadaires'], ['meuble', 'Mobilier & déco'], ['noprice', 'Sans prix'], ['hidden', 'Masquées']];
+    v.cats = catDefs.map((c) => { const on = s.fcat === c[0]; const warn = c[0] === 'noprice'; return { label: c[1] + (warn ? ' (' + noPrice + ')' : ''), on: on ? 'true' : 'false', bg: on ? (warn ? '#B8461A' : '#6B3626') : '#fff', fg: on ? '#fff' : (warn ? '#B8461A' : '#6B3626'), bd: on ? (warn ? '#B8461A' : '#6B3626') : (warn ? '#F4C9A8' : '#E5D4C2'), pick: () => this.setState({ fcat: c[0] }) }; });
+    v.q = s.q; v.onQ = (e) => this.setState({ q: e.target.value });
+    const q = s.q.trim().toLowerCase();
+    const shown = s.prods.filter((p) => (s.fcat === 'all' || (s.fcat === 'noprice' ? !p.prix : (s.fcat === 'hidden' ? !p.visible : p.categorie === s.fcat))) && (!q || p.nom.toLowerCase().indexOf(q) >= 0));
+    v.pEmpty = shown.length === 0;
+    const toDraft = (p) => ({ id: p.id, name: p.nom, cat: p.categorie, catLabel: p.categorie_label || '', status: prodStatus(p), price: p.prix == null ? '' : String(p.prix), dims: p.dimensions || '', desc: p.description || '', img: p.image_url || '', home: !!p.accueil, feat: !!p.piece_maitresse, visible: p.visible !== false });
+    v.plist = shown.map((p) => {
+      const stl = prodStatus(p), c = PST[stl] || PST['Pièce unique'];
+      return {
+        name: p.nom + (p.visible === false ? ' (masquée)' : ''), ref: p.id.toUpperCase(), img: p.image_url, catLabel: p.categorie_label || p.categorie, status: stl, sbg: c[0], sfg: c[1],
+        priceLabel: p.prix ? fmt(p.prix) : 'À définir', pcolor: p.prix ? '#3E1D13' : '#B8461A',
+        homeOn: p.accueil ? 'true' : 'false', swbg: p.accueil ? '#B8461A' : '#DCC7B2', swx: p.accueil ? 'translateX(18px)' : 'none',
+        toggleHome: async () => {
+          const val = !p.accueil;
+          if (val && s.prods.filter((x) => x.accueil).length >= 10) { this.flash('Le carrousel de l’accueil contient déjà 10 œuvres (maximum).'); return; }
+          if (await this.update('oeuvres', p.id, { accueil: val })) { this.setState({ prods: s.prods.map((x) => x.id === p.id ? Object.assign({}, x, { accueil: val }) : x) }); this.flash(val ? 'Ajoutée au carrousel de l’accueil' : 'Retirée du carrousel de l’accueil'); }
+        },
+        edit: () => this.setState({ drawer: p.id, d: toDraft(p), dErr: false, dFile: null })
+      };
+    });
+    v.newProd = () => this.setState({ tab: 'prod', drawer: 'new', d: { id: '', name: '', cat: 'lamp', catLabel: '', status: 'Pièce unique', price: '', dims: '', desc: '', img: '', home: false, feat: false, visible: true }, dErr: false, dFile: null });
+
+    const d = s.d || {};
+    const upd = (k) => (e) => this.setState({ d: Object.assign({}, s.d, { [k]: e.target.value }) });
+    const tog = (k) => () => this.setState({ d: Object.assign({}, s.d, { [k]: !d[k] }) });
+    const sw = (on) => [on ? 'true' : 'false', on ? '#B8461A' : '#DCC7B2', on ? 'translateX(18px)' : 'none'];
+    const [hOn, hBg, hX] = sw(d.home), [fOn, fBg, fX] = sw(d.feat), [vOn, vBg, vX] = sw(d.visible);
+    Object.assign(v, {
+      drawerOpen: !!s.drawer, d, dHasImg: !!d.img, dErr: s.dErr, dTitle: s.drawer === 'new' ? 'Nouvelle œuvre' : 'Modifier l’œuvre',
+      photoLabel: d.img ? 'Changer la photo' : 'Ajouter une photo',
+      dName: upd('name'), dCat: upd('cat'), dStatus: upd('status'), dPrice: upd('price'), dDims: upd('dims'), dDesc: upd('desc'),
+      dHomeOn: hOn, dHomeBg: hBg, dHomeX: hX, dHome: tog('home'), dFeatOn: fOn, dFeatBg: fBg, dFeatX: fX, dFeat: tog('feat'), dVisOn: vOn, dVisBg: vBg, dVisX: vX, dVis: tog('visible'),
+      dFile: (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; this.setState({ dFile: f, d: Object.assign({}, s.d, { img: URL.createObjectURL(f) }) }); },
+      dCanDelete: !!s.drawer && s.drawer !== 'new',
+      saveLabel: s.busy ? 'Enregistrement…' : 'Enregistrer',
+      closeDrawer: () => this.setState({ drawer: null, d: null, dFile: null }),
+      dDelete: async () => {
+        if (!window.confirm('Supprimer définitivement « ' + d.name + ' » ? Pour la retirer temporairement, désactivez plutôt « Visible dans la boutique ».')) return;
+        const { error } = await this.db().from('oeuvres').delete().eq('id', s.drawer);
+        if (error) return this.fail(error);
+        this.setState({ prods: s.prods.filter((x) => x.id !== s.drawer), drawer: null, d: null });
+        this.flash('Œuvre supprimée');
+      },
+      saveDrawer: async () => {
+        if (s.busy) return;
+        if (!String(d.name || '').trim()) { this.setState({ dErr: true }); return; }
+        if (s.drawer === 'new' && !s.dFile) { this.flash('Ajoutez une photo de l’œuvre.'); return; }
+        this.setState({ busy: true });
+        try {
+          const labels = { lamp: 'Lampe de table', sculpt: 'Statue-lampe', mask: 'Masque mural', fig: 'Figurines murales', floor: 'Lampadaire', meuble: 'Mobilier & déco' };
+          const n = parseInt(String(d.price).replace(/[^0-9]/g, ''), 10);
+          const row = {
+            nom: d.name.trim(), categorie: d.cat, prix: isNaN(n) || n <= 0 ? null : n, dimensions: d.dims.trim() || null, description: d.desc.trim() || null,
+            accueil: !!d.home, piece_maitresse: !!d.feat, visible: !!d.visible,
+            statut: d.status === 'Vendue' ? 'vendue' : (d.status === 'Réservée' ? 'reservee' : 'disponible'), updated_at: new Date().toISOString()
+          };
+          if (['Pièce unique', 'Édition limitée', 'Sur commande'].indexOf(d.status) >= 0) row.badge = d.status;
+          if (s.dFile) row.image_url = await uploadPhoto(s.dFile, 'oeuvres');
+          if (s.drawer === 'new') {
+            row.id = 'o' + Date.now().toString(36);
+            row.categorie_label = labels[d.cat] || 'Œuvre';
+            row.ordre = (s.prods.reduce((a, x) => Math.max(a, x.ordre || 0), 0)) + 1;
+            const { data, error } = await this.db().from('oeuvres').insert(row).select().single();
+            if (error) throw error;
+            this.setState({ prods: s.prods.concat([data]), drawer: null, d: null, dFile: null, tab: 'prod', fcat: 'all', q: '' });
+            this.flash('« ' + row.nom + ' » ajoutée à la boutique');
+          } else {
+            if (d.cat !== (s.prods.find((x) => x.id === s.drawer) || {}).categorie) row.categorie_label = labels[d.cat];
+            const { data, error } = await this.db().from('oeuvres').update(row).eq('id', s.drawer).select().single();
+            if (error) throw error;
+            this.setState({ prods: s.prods.map((x) => x.id === s.drawer ? data : x), drawer: null, d: null, dFile: null });
+            this.flash('Modifications enregistrées');
+          }
+        } catch (e) { this.fail(e); }
+        this.setState({ busy: false });
+      }
+    });
+
+    /* ---------- Commandes ---------- */
+    const fdefs = [['all', 'Toutes'], ['nouvelle', 'Nouvelles'], ['payee', 'Payées'], ['prep', 'En préparation'], ['livree', 'Livrées'], ['annulee', 'Annulées']];
+    v.ofilters = fdefs.map((f) => { const on = s.of === f[0]; return { label: f[1], n: f[0] === 'all' ? s.orders.length : s.orders.filter((o) => o.statut === f[0]).length, on: on ? 'true' : 'false', bg: on ? '#6B3626' : '#fff', fg: on ? '#fff' : '#6B3626', bd: on ? '#6B3626' : '#E5D4C2', pick: () => this.setState({ of: f[0] }) }; });
+    const ofl = s.orders.filter((o) => s.of === 'all' || o.statut === s.of);
+    const so = s.orders.find((o) => o.id === s.osel) || ofl[0] || null;
+    v.olist = ofl.map((o) => Object.assign(ordView(o), { rowbg: so && o.id === so.id ? '#FBF0E6' : 'transparent', open: () => this.setState({ osel: o.id }) }));
+    v.noOrders = s.orders.length === 0; v.hasSel = !!so;
+    v.sel = so ? ordView(so) : {};
+    v.selSteps = so ? ['nouvelle', 'payee', 'prep', 'livree', 'annulee'].map((k) => { const on = so.statut === k; return { label: STL[k][0], on: on ? 'true' : 'false', bg: on ? STL[k][1] : '#fff', fg: on ? STL[k][2] : '#6B3626', bd: on ? STL[k][2] : '#E5D4C2', set: async () => { if (await this.update('commandes', so.id, { statut: k })) { this.setState({ orders: s.orders.map((o) => o.id === so.id ? Object.assign({}, o, { statut: k }) : o) }); this.flash('Commande ' + so.ref + ' : ' + STL[k][0].toLowerCase()); } } }; }) : [];
+
+    /* ---------- Messages & rendez-vous ---------- */
+    const mm = s.msgs.find((m) => m.id === s.msel) || s.msgs[0] || null;
+    v.mlist = s.msgs.map((m) => ({ name: m.nom, subject: m.objet || 'Message', when: fdate(m.created_at, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }), text: m.message, bg: mm && m.id === mm.id ? '#FBF0E6' : 'transparent', dot: m.lu ? 'transparent' : '#B8461A',
+      open: async () => { this.setState({ msel: m.id }); if (!m.lu && await this.update('messages', m.id, { lu: true })) this.setState({ msgs: this.state.msgs.map((x) => x.id === m.id ? Object.assign({}, x, { lu: true }) : x) }); } }));
+    v.noMsgs = s.msgs.length === 0; v.hasMsel = !!mm;
+    v.msel = mm ? { name: mm.nom, tel: mm.tel + (mm.email ? ' · ' + mm.email : ''), when: fdate(mm.created_at, { day: '2-digit', month: 'long', hour: '2-digit', minute: '2-digit' }), subject: mm.objet || 'Message', text: mm.message, wa: wa(mm.tel, 'Bonjour ' + mm.nom + ', merci pour votre message à Otniel Galerie.'), tlink: 'tel:' + String(mm.tel).replace(/\s/g, '') } : {};
+    const rf = s.rf, rset = (k) => (e) => this.setState({ rf: Object.assign({}, rf, { [k]: e.target.value }) });
+    Object.assign(v, {
+      rf, rfNom: rset('nom'), rfTel: rset('tel'), rfDate: rset('date'), rfHeure: rset('heure'), rfMotif: rset('motif'),
+      addRdv: async () => {
+        if (!rf.nom.trim() || !rf.date) { this.flash('Indiquez au moins le nom et la date.'); return; }
+        const { data, error } = await this.db().from('rendez_vous').insert({ nom: rf.nom.trim(), tel: rf.tel.trim() || null, date_rdv: rf.date, heure: rf.heure.trim() || null, motif: rf.motif.trim() || null }).select().single();
+        if (error) return this.fail(error);
+        this.setState({ rdv: s.rdv.concat([data]).sort((a, b) => a.date_rdv < b.date_rdv ? -1 : 1), rf: { nom: '', tel: '', date: '', heure: '', motif: '' } });
+        this.flash('Rendez-vous ajouté');
+      }
+    });
+
+    /* ---------- Actualités ---------- */
+    const nd = s.nd;
+    Object.assign(v, {
+      nd: Object.assign({}, nd, { hasImg: !!nd.preview }), ndErr: s.ndErr, newsEmpty: s.news.length === 0,
+      ndTitle: (e) => this.setState({ nd: Object.assign({}, nd, { title: e.target.value }) }),
+      ndDate: (e) => this.setState({ nd: Object.assign({}, nd, { date: e.target.value }) }),
+      ndText: (e) => this.setState({ nd: Object.assign({}, nd, { text: e.target.value }) }),
+      ndFile: (e) => { const f = e.target.files && e.target.files[0]; if (f) this.setState({ nd: Object.assign({}, nd, { file: f, preview: URL.createObjectURL(f) }) }); },
+      publishLabel: s.busy ? 'Publication…' : 'Publier sur le site',
+      publish: async () => {
+        if (s.busy) return;
+        if (!nd.title.trim() || !nd.text.trim()) { this.setState({ ndErr: true }); return; }
+        this.setState({ busy: true });
+        try {
+          const row = { titre: nd.title.trim(), texte: nd.text.trim(), date_evenement: nd.date || null, publie: true };
+          if (nd.file) row.image_url = await uploadPhoto(nd.file, 'actualites');
+          const { data, error } = await this.db().from('actualites').insert(row).select().single();
+          if (error) throw error;
+          this.setState({ news: [data].concat(s.news), nd: { title: '', date: '', text: '', file: null, preview: '' }, ndErr: false });
+          this.flash('Actualité publiée sur le site');
+        } catch (e) { this.fail(e); }
+        this.setState({ busy: false });
+      },
+      news: s.news.map((n) => ({ title: n.titre, text: n.texte, date: n.date_evenement ? fdate(n.date_evenement, { day: 'numeric', month: 'long', year: 'numeric' }) : 'Publiée le ' + fdate(n.created_at),
+        remove: async () => { if (!window.confirm('Retirer « ' + n.titre + ' » du site ?')) return; const { error } = await this.db().from('actualites').delete().eq('id', n.id); if (error) return this.fail(error); this.setState({ news: s.news.filter((x) => x.id !== n.id) }); this.flash('Actualité retirée'); } }))
+    });
+
+    /* ---------- Photographie, clients ---------- */
+    v.wait = s.wait.map((w) => ({ name: w.nom, tel: w.tel, what: w.interet || '—', when: fdate(w.created_at) }));
+    v.waitCount = v.wait.length;
+    const byClient = {};
+    s.orders.forEach((o) => { const k = String(o.client_tel).replace(/[^0-9]/g, ''); const c = byClient[k] || (byClient[k] = { name: o.client_nom, tel: o.client_tel, city: o.commune || '—', n: 0, last: fdate(o.created_at) }); c.n += 1; });
+    v.clients = Object.keys(byClient).map((k) => { const c = byClient[k]; return Object.assign({}, c, { ini: String(c.name).split(/[\s’'-]+/).filter(Boolean).map((x) => x[0]).slice(0, 2).join('').toUpperCase(), wa: wa(c.tel) }); });
+
+    v.hasToast = !!s.toast; v.toast = s.toast;
+    return v;
+  }
+}
+</script>
+</body>
+</html>

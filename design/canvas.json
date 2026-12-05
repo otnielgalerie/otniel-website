@@ -1,0 +1,118 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Boutique.dc.html": {
+      "expand": "fill",
+      "h": 9400,
+      "is_interactive": true,
+      "title": "02 · Boutique",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 4500,
+      "is_interactive": true,
+      "title": "01 · Accueil",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Paiement.dc.html": {
+      "expand": "fill",
+      "h": 1900,
+      "is_interactive": true,
+      "title": "04 · Panier & paiement",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "Produit.dc.html": {
+      "expand": "fill",
+      "h": 2500,
+      "is_interactive": true,
+      "title": "03 · Fiche produit",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Actualites.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "is_interactive": true,
+      "title": "05 · Actualités",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "Artiste.dc.html": {
+      "expand": "fill",
+      "h": 5200,
+      "is_interactive": true,
+      "title": "06 · L'artiste",
+      "w": 1440,
+      "x": 7600,
+      "y": 0
+    },
+    "Contact.dc.html": {
+      "expand": "fill",
+      "h": 2300,
+      "is_interactive": true,
+      "title": "07 · Contact",
+      "w": 1440,
+      "x": 9120,
+      "y": 0
+    },
+    "Photographie.dc.html": {
+      "expand": "fill",
+      "h": 2900,
+      "is_interactive": true,
+      "title": "08 · Photographie",
+      "w": 1440,
+      "x": 10640,
+      "y": 0
+    },
+    "Admin.dc.html": {
+      "expand": "fill",
+      "h": 1400,
+      "is_interactive": true,
+      "title": "09 · Espace administrateur",
+      "w": 1440,
+      "x": 12160,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-23T18:40:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "titre": {
+      "kind": "title1",
+      "maxW": 9040,
+      "text": "Otniel Galerie — site vitrine + boutique en ligne",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Boutique.dc.html",
+    "Produit.dc.html",
+    "Paiement.dc.html",
+    "Actualites.dc.html",
+    "Artiste.dc.html",
+    "Contact.dc.html",
+    "Photographie.dc.html",
+    "Admin.dc.html"
+  ],
+  "pages": [],
+  "title": "Otniel Galerie — Site web & boutique"
+}

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Otniel Galerie — Femme au panier</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF5EE}
+*{box-sizing:border-box}
+a{color:#6B3626;text-decoration:none}a:hover{color:#B8461A}
+.pagne{height:8px;background:repeating-linear-gradient(90deg,#B8461A 0 28px,#E2A93B 28px 40px,#6B3626 40px 64px,#1F5E46 64px 72px,#E2A93B 72px 80px,#FDECD8 80px 84px)}
+.navlink{padding:12px 0;transition:color .2s}
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+.btn{transition:transform 160ms var(--ease-out),box-shadow 200ms ease,background-color 200ms ease;cursor:pointer}
+button{transition:transform 160ms var(--ease-out),background-color 200ms ease,border-color 200ms ease}
+.btn:active,button:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(107,54,38,.55)}.btn:hover:active{transform:translateY(-2px) scale(.97)}}
+@supports (animation-timeline: view()){.sr{animation:sr linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
+@keyframes sr{from{opacity:0;translate:0 32px}}
+.toast{transition:opacity 400ms ease,transform 400ms ease}
+.bumpA{animation:bumpA 380ms var(--ease-out)}.bumpB{animation:bumpB 380ms var(--ease-out)}
+@keyframes bumpA{40%{transform:scale(1.3)}}@keyframes bumpB{40%{transform:scale(1.3)}}
+.mainimg{transition:object-position 500ms var(--ease-io)}
+@media (prefers-reduced-motion: reduce){.sr,.bumpA,.bumpB{animation:none!important}}
+.zoom{overflow:hidden}
+.zoom img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover) and (pointer:fine){.zoom:hover img{transform:scale(1.05)}.thumb:hover{opacity:1!important}}
+.thumb{cursor:pointer;transition:transform 160ms var(--ease-out),border-color 200ms ease,opacity 200ms ease}
+.acc{cursor:pointer}
+button,a,input{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #E2A93B;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.ldr{animation:ldrOut 450ms cubic-bezier(.23,1,.32,1) 1.45s forwards}
+.lring{stroke-dasharray:227;stroke-dashoffset:227;animation:ldraw .9s cubic-bezier(.77,0,.175,1) .1s forwards}
+.lpupil{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(.4);animation:lpop 400ms cubic-bezier(.23,1,.32,1) .9s forwards}
+.lword{opacity:0;animation:lup 600ms cubic-bezier(.23,1,.32,1) .55s forwards}
+@keyframes ldrOut{to{opacity:0;visibility:hidden}}@keyframes ldraw{to{stroke-dashoffset:0}}@keyframes lpop{to{opacity:1;transform:scale(1)}}@keyframes lup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.lring{stroke-dashoffset:0;animation:none}.lpupil,.lword{opacity:1;transform:none;animation:none}.ldr{animation:ldrOut 300ms ease .5s forwards}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FBF5EE; color: #6B3626; font-family: 'Manrope', system-ui, sans-serif; font-size: 16px; line-height: 1.6">
+<div class="ldr" aria-hidden="true" style="position: fixed; inset: 0; z-index: 200; background: #F1E5D8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; color: #6B3626">
+<svg width="96" height="96" viewBox="0 0 100 100"><circle class="lring" cx="50" cy="50" r="36" fill="none" stroke="#6B3626" stroke-width="14" transform="rotate(-90 50 50)"></circle><circle class="lpupil" cx="61" cy="39" r="8" fill="#B8461A"></circle></svg>
+<div class="lword" style="line-height: 1; text-align: center"><div style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 52px">Otniel</div><div style="margin-top: 8px; margin-right: -.6em; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: .6em">GALERIE</div></div>
+</div>
+
+
+<div style="background: #6B3626; color: #FDECD8; font-size: 13px; letter-spacing: .04em; padding: 10px 24px; text-align: center">Livraison partout à Abidjan · Paiement Mobile Money &amp; carte bancaire</div>
+
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(251,245,238,.92); backdrop-filter: blur(12px); border-bottom: 1px solid #EADBC8">
+<div style="max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" aria-label="Otniel Galerie — accueil"><span style="display: flex; align-items: center; gap: 12px; color: #6B3626"><svg width="42" height="42" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="14"></circle><circle cx="61" cy="39" r="8" fill="#B8461A"></circle></svg><span style="display: flex; flex-direction: column; line-height: 1"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 32px">Otniel</span><span style="margin-top: 4px; font-weight: 700; font-size: 9px; letter-spacing: .5em">GALERIE</span></span></span></a>
+<nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 8px 36px; font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase">
+<a class="navlink" href="Main.dc.html">Accueil</a>
+<a class="navlink" href="Boutique.dc.html" style="color: #B8461A">Boutique</a>
+<a class="navlink" href="Photographie.dc.html">Photographie</a>
+<a class="navlink" href="Main.dc.html#galerie">Accueil</a>
+<a class="navlink" href="Main.dc.html#atelier">L'atelier</a>
+<a class="navlink" href="Contact.dc.html">Contact</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 6px">
+<button aria-label="Rechercher" style="width: 44px; height: 44px; border: 0; background: transparent; border-radius: 50%; cursor: pointer; color: #6B3626; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button>
+<button aria-label="Mon compte" style="width: 44px; height: 44px; border: 0; background: transparent; border-radius: 50%; cursor: pointer; color: #6B3626; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></button>
+<a href="Paiement.dc.html" aria-label="Panier" style="position: relative; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #6B3626; color: #FDECD8"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span class="{{bumpClass}}" style="position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #B8461A; color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; line-height: 1">{{cartCount}}</span></a>
+</div>
+</div>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 28px 32px 0">
+<nav aria-label="Fil d'Ariane" style="font-size: 13px; color: #6B4A4F"><a href="Main.dc.html" style="color: #6B4A4F">Accueil</a> / <a href="Boutique.dc.html" style="color: #6B4A4F">Boutique</a> / <a href="Boutique.dc.html" style="color: #6B4A4F">Sculptures</a> / <span style="color: #6B3626; font-weight: 600">Femme au panier</span></nav>
+</section>
+
+<!-- Produit -->
+<section style="max-width: 1280px; margin: 0 auto; padding: 28px 32px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-wrap: wrap-reverse; gap: 16px">
+<div style="flex: 0 1 96px; display: flex; flex-wrap: wrap; flex-direction: column; gap: 12px">
+<sc-for list="{{thumbs}}" as="t" hint-placeholder-count="3">
+<button class="thumb" onClick="{{t.pick}}" aria-label="{{t.label}}" style="width: 96px; height: 120px; padding: 0; border-radius: 14px; overflow: hidden; border: 2px solid {{t.border}}; background: #F3E7DA; opacity: {{t.opacity}}"><img src="/_blob/91202ea541bd4ee258914a055ae65e65" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: {{t.pos}}; display: block"></button>
+</sc-for>
+</div>
+<div class="zoom" style="flex: 1 1 360px; min-width: 0; height: 680px; border-radius: 28px; background: #F3E7DA; position: relative">
+<img src="/_blob/91202ea541bd4ee258914a055ae65e65" alt="Femme au panier — sculpture en pagne kente et fibres" class="mainimg" style="width: 100%; height: 100%; object-fit: cover; object-position: {{mainPos}}; display: block">
+<span style="position: absolute; top: 20px; left: 20px; padding: 8px 14px; border-radius: 999px; background: #FBF5EE; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase">Pièce unique</span>
+</div>
+</div>
+
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #B8461A">Sculpture · Collection Métamorphose</div>
+<h1 style="margin: 12px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(44px, 5vw, 64px); line-height: 1">Femme au panier</h1>
+<div style="margin-top: 18px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap">
+<div style="font-size: 30px; font-weight: 800">XX XXX FCFA</div>
+<div style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #1F5E46"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F5E46"></span>Disponible — 1 exemplaire</div>
+</div>
+<p style="margin: 24px 0 0; font-size: 17px; line-height: 1.8; color: #5A3A40">Silhouette élancée habillée de pagne kente, ceinture de fibres naturelles et panier tressé porté avec grâce. Une pièce maîtresse pour une entrée, un salon ou un hall d'hôtel.</p>
+
+<div style="margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div style="padding: 16px; border-radius: 16px; background: #fff; border: 1px solid #F0E3D4"><div style="font-size: 12px; color: #8A5A44; font-weight: 700; text-transform: uppercase; letter-spacing: .1em">Hauteur</div><div style="margin-top: 4px; font-weight: 800">[À préciser]</div></div>
+<div style="padding: 16px; border-radius: 16px; background: #fff; border: 1px solid #F0E3D4"><div style="font-size: 12px; color: #8A5A44; font-weight: 700; text-transform: uppercase; letter-spacing: .1em">Matières</div><div style="margin-top: 4px; font-weight: 800">Kente, fibres</div></div>
+<div style="padding: 16px; border-radius: 16px; background: #fff; border: 1px solid #F0E3D4"><div style="font-size: 12px; color: #8A5A44; font-weight: 700; text-transform: uppercase; letter-spacing: .1em">Origine</div><div style="margin-top: 4px; font-weight: 800">Abidjan</div></div>
+</div>
+
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<div role="group" aria-label="Quantité" style="display: inline-flex; align-items: center; border: 1.5px solid #DCC7B2; border-radius: 999px; background: #fff">
+<button onClick="{{dec}}" aria-label="Diminuer la quantité" style="width: 48px; height: 52px; border: 0; background: transparent; cursor: pointer; color: #6B3626; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+<span aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 800; font-size: 17px">{{qty}}</span>
+<button onClick="{{inc}}" aria-label="Augmenter la quantité" style="width: 48px; height: 52px; border: 0; background: transparent; cursor: pointer; color: #6B3626; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button>
+</div>
+<button class="btn" onClick="{{add}}" style="flex: 1 1 220px; min-height: 56px; border: 0; border-radius: 999px; background: {{addBg}}; color: #fff; font-weight: 800; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 10px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>{{addLabel}}</button>
+</div>
+<a class="btn" href="Paiement.dc.html" style="margin-top: 12px; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 999px; background: #B8461A; color: #fff; font-weight: 800; font-size: 16px">Acheter maintenant</a>
+
+<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: #6B4A4F">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F5E46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+Paiement sécurisé :
+<span style="padding: 4px 10px; border-radius: 8px; background: #fff; border: 1px solid #F0E3D4; font-weight: 700; color: #C2410C">Orange Money</span>
+<span style="padding: 4px 10px; border-radius: 8px; background: #fff; border: 1px solid #F0E3D4; font-weight: 700; color: #7A5A00">MTN MoMo</span>
+<span style="padding: 4px 10px; border-radius: 8px; background: #fff; border: 1px solid #F0E3D4; font-weight: 700; color: #0369A1">Wave</span>
+<span style="padding: 4px 10px; border-radius: 8px; background: #fff; border: 1px solid #F0E3D4; font-weight: 700">Carte</span>
+</div>
+
+<div style="margin-top: 32px; border-top: 1px solid #EADBC8">
+<sc-for list="{{acc}}" as="a" hint-placeholder-count="3">
+<div style="border-bottom: 1px solid #EADBC8">
+<button class="acc" onClick="{{a.toggle}}" aria-expanded="{{a.expanded}}" style="width: 100%; min-height: 60px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: space-between; color: #6B3626; font-weight: 800; font-size: 16px; text-align: left">{{a.title}}<span style="font-size: 22px; font-weight: 400; color: #B8461A">{{a.sign}}</span></button>
+<sc-if value="{{a.open}}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 20px; color: #5A3A40; font-size: 15px; line-height: 1.75">{{a.body}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- Vous aimerez aussi -->
+<section style="background: #F6E4D2">
+<div style="max-width: 1280px; margin: 0 auto; padding: 88px 32px 104px">
+<h2 style="margin: 0 0 36px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 44px; line-height: 1.05">Vous aimerez aussi</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px">
+<a class="zoom" href="Produit.dc.html" style="display: block; background: #fff; border-radius: 22px"><div style="aspect-ratio: 1 / 1; overflow: hidden"><img src="/_blob/bac2d31b46176318ee726acd92886570" alt="Lampe Wax Kaléido" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div style="padding: 18px 20px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600">Lampe Wax Kaléido</div><div style="font-weight: 800">XX XXX FCFA</div></div></a>
+<a class="zoom" href="Produit.dc.html" style="display: block; background: #fff; border-radius: 22px"><div style="aspect-ratio: 1 / 1; overflow: hidden"><img src="/_blob/60f5d651ea2962e0d99341edfde92d37" alt="Trio des porteuses" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div style="padding: 18px 20px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600">Trio des porteuses</div><div style="font-weight: 800">XX XXX FCFA</div></div></a>
+<a class="zoom" href="Produit.dc.html" style="display: block; background: #fff; border-radius: 22px"><div style="aspect-ratio: 1 / 1; overflow: hidden"><img src="/_blob/f81ceed854114dfc06adcdd90142f901" alt="Visage tricolore" style="width: 100%; height: 100%; object-fit: cover; object-position: left center; display: block"></div><div style="padding: 18px 20px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600">Visage tricolore</div><div style="font-weight: 800">XX XXX FCFA</div></div></a>
+<a class="zoom" href="Produit.dc.html" style="display: block; background: #fff; border-radius: 22px"><div style="aspect-ratio: 1 / 1; overflow: hidden"><img src="/_blob/38d95493220621c22694bf0e03c5d650" alt="Table basse Galet" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div style="padding: 18px 20px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600">Table basse Galet</div><div style="font-weight: 800">XX XXX FCFA</div></div></a>
+</div>
+</div>
+</section>
+
+<footer style="background: #3E1D13; color: rgba(253,236,216,.75)">
+<div class="pagne"></div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px">
+<span style="display: flex; align-items: center; gap: 12px; color: #FDECD8"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="14"></circle><circle cx="61" cy="39" r="8" fill="#E8955F"></circle></svg><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600">Otniel Galerie</span></span>
+<span><a href="tel:+2250584863213" style="color: inherit">+225 0584863213</a> · <a href="https://wa.me/2250584863213" target="_blank" rel="noopener" style="color: #E8955F">WhatsApp</a> · Abidjan, Côte d'Ivoire</span>
+</div>
+</footer>
+<div role="status" aria-live="polite" class="toast" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; display: flex; align-items: center; gap: 14px; padding: 12px 12px 12px 14px; border-radius: 18px; background: #3E1D13; color: #FDECD8; box-shadow: 0 24px 48px -16px rgba(62,29,19,.55); opacity: {{toastO}}; transform: translateY({{toastY}}); pointer-events: {{toastPE}}">
+<img src="{{toastImg}}" alt="" style="width: 48px; height: 48px; border-radius: 12px; object-fit: cover; object-position: center top">
+<div style="min-width: 0"><div style="font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #E2A93B">Ajouté au panier</div><div style="font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; line-height: 1.15">{{toastName}}</div></div>
+<a class="btn" href="Paiement.dc.html" style="margin-left: 8px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #B8461A; color: #fff; font-weight: 700; font-size: 14px">Voir le panier</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { view: 0, qty: 1, cart: 0, added: false, open: 0 }; }
+  toast(name, img) {
+    clearTimeout(this.tt);
+    this.setState({ tName: name, tImg: img, tOn: true, bump: !this.state.bump });
+    this.tt = setTimeout(() => this.setState({ tOn: false }), 2800);
+  }
+  toastVals() {
+    const on = !!this.state.tOn;
+    return {
+      toastO: on ? 1 : 0,
+      toastY: on ? '0px' : 'calc(100% + 40px)',
+      toastPE: on ? 'auto' : 'none',
+      toastName: this.state.tName || '',
+      toastImg: this.state.tImg || '/_blob/91202ea541bd4ee258914a055ae65e65',
+      bumpClass: this.state.bump === undefined ? '' : (this.state.bump ? 'bumpA' : 'bumpB')
+    };
+  }
+  renderVals() {
+    const views = [['center top', 'Vue d’ensemble'], ['center 8%', 'Détail du visage'], ['center 85%', 'Détail du pagne kente']];
+    const thumbs = views.map(([pos, label], i) => ({
+      pos, label, border: this.state.view === i ? '#B8461A' : 'transparent', opacity: this.state.view === i ? 1 : .7,
+      pick: () => this.setState({ view: i })
+    }));
+    const sections = [
+      ['Livraison & retrait', 'Livraison à domicile à Abidjan sous [DÉLAI], expédition possible à l’intérieur du pays. Retrait gratuit à la galerie sur rendez-vous. Chaque pièce est emballée et protégée.'],
+      ['Paiement sécurisé', 'Réglez par Orange Money, MTN MoMo, Moov Money, Wave ou carte Visa / Mastercard. Vous recevez une confirmation immédiate par SMS et e-mail.'],
+      ['Entretien de la pièce', 'Dépoussiérer délicatement avec un pinceau souple. Éviter l’exposition directe au soleil et à l’humidité.']
+    ];
+    const acc = sections.map(([title, body], i) => {
+      const open = this.state.open === i;
+      return { title, body, open, sign: open ? '−' : '+', expanded: open ? 'true' : 'false', toggle: () => this.setState({ open: open ? -1 : i }) };
+    });
+    return Object.assign(this.toastVals(), {
+      thumbs, acc,
+      mainPos: views[this.state.view][0],
+      qty: this.state.qty,
+      inc: () => this.setState({ qty: this.state.qty + 1 }),
+      dec: () => this.setState({ qty: Math.max(1, this.state.qty - 1) }),
+      cartCount: this.state.cart,
+      addLabel: this.state.added ? 'Ajouté au panier ✓' : 'Ajouter au panier',
+      addBg: this.state.added ? '#1F5E46' : '#6B3626',
+      add: () => { this.setState({ cart: this.state.cart + this.state.qty, added: true }); this.toast('Femme au panier', '/_blob/91202ea541bd4ee258914a055ae65e65'); }
+    });
+  }
+}
+</script>
+</body>
+</html>
