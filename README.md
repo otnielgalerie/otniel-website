@@ -19,7 +19,7 @@ Site de la galerie d'art Otniel Galerie (Abidjan), réalisé par **ZEMA Technolo
 1. **Supabase** : ouvrir *SQL Editor*, coller `supabase/schema.sql`, remplacer `ADRESSE_EMAIL_ADMIN` par l'e-mail de l'administrateur, puis *Run*.
 2. **Compte admin** : *Authentication › Users › Add user* avec ce même e-mail et un mot de passe.
 3. **URL du site** : *Authentication › URL Configuration* : mettre l'adresse du site (ex. `https://otniel-website.vercel.app`) dans *Site URL* et `https://…/admin` dans *Redirect URLs* (pour « mot de passe oublié »).
-4. **Vercel** : importer ce dépôt et ajouter les deux variables de `.env.example`.
+4. **Vercel** : importer ce dépôt (l'adresse Supabase et la clé publique sont dans `lib/config.js`).
 
 ## Développement
 ```bash
