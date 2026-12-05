@@ -181,4 +181,11 @@ on conflict (id) do nothing;
 -- 11. Compte administrateur -------------------------------------------
 -- Remplacez l'adresse ci-dessous par l'e-mail du compte admin, puis créez
 -- ce compte dans Supabase › Authentication › Users › Add user.
-insert into public.admins (email) values ('ADRESSE_EMAIL_ADMIN') on conflict do nothing;
+insert into public.admins (email) values ('otnielgalerie@proton.me') on conflict do nothing;
+
+-- Droits d'accès des rôles API (nécessaires en plus des politiques RLS)
+grant usage on schema public to anon, authenticated;
+grant select on public.oeuvres, public.actualites to anon, authenticated;
+grant insert on public.commandes, public.messages, public.liste_attente_photo to anon, authenticated;
+grant select, insert, update, delete on public.oeuvres, public.commandes, public.messages, public.rendez_vous, public.actualites, public.liste_attente_photo, public.admins to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
