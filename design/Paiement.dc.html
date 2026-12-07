@@ -88,7 +88,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 <div style="padding: 32px; border-radius: 24px; background: #fff; border: 1px solid #F0E3D4">
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 32px">1. Vos coordonnées</h2>
-<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px">
 <label class="field">Nom complet *<input type="text" autocomplete="name" placeholder="Ex. Aya Kouassi" onInput="{{onName}}" aria-invalid="{{nameInv}}"><sc-if value="{{nameErr}}" hint-placeholder-val="{{ false }}"><span class="err">Indiquez votre nom.</span></sc-if></label>
 <label class="field">Téléphone *<input type="tel" autocomplete="tel" placeholder="+225 07 00 00 00 00" onInput="{{onTel}}" aria-invalid="{{telInv}}"><sc-if value="{{telErr}}" hint-placeholder-val="{{ false }}"><span class="err">Indiquez un numéro pour vous joindre.</span></sc-if></label>
 <label class="field" style="grid-column: 1 / -1">E-mail (facultatif)<input type="email" autocomplete="email" placeholder="vous@exemple.com" onInput="{{onMail}}"></label>
@@ -97,7 +97,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 <div style="padding: 32px; border-radius: 24px; background: #fff; border: 1px solid #F0E3D4">
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 32px">2. Livraison</h2>
-<div role="radiogroup" aria-label="Mode de livraison" style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<div role="radiogroup" aria-label="Mode de livraison" style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px">
 <sc-for list="{{ship}}" as="s" hint-placeholder-count="2">
 <button type="button" class="opt" role="radio" aria-checked="{{s.checked}}" onClick="{{s.pick}}" style="padding: 18px 20px; border-radius: 16px; border: 2px solid {{s.border}}; background: {{s.bg}}; text-align: left; color: #6B3626; display: flex; gap: 14px; align-items: flex-start">
 <span style="flex: none; margin-top: 3px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid {{s.border}}; display: grid; place-items: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{s.dot}}"></span></span>
@@ -106,7 +106,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 </sc-for>
 </div>
 <sc-if value="{{isDelivery}}" hint-placeholder-val="{{ true }}">
-<div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px">
 <label class="field">Commune<select onChange="{{onCommune}}"><option>Cocody</option><option>Plateau</option><option>Marcory</option><option>Yopougon</option><option>Treichville</option><option>Koumassi</option><option>Port-Bouët</option><option>Abobo</option><option>Adjamé</option><option>Bingerville</option><option>Autre ville</option></select></label>
 <label class="field">Quartier / repère<input type="text" placeholder="Ex. Riviera 3, près de la pharmacie" onInput="{{onAdr}}"></label>
 </div>
@@ -116,7 +116,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <div style="padding: 32px; border-radius: 24px; background: #fff; border: 1px solid #F0E3D4">
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 32px">3. Paiement souhaité</h2>
 <p style="margin: 8px 0 0; font-size: 15px; color: #6B4A4F">Aucun paiement n'est demandé maintenant. La galerie vous contacte pour confirmer la commande, puis vous réglez par le moyen choisi.</p>
-<div role="radiogroup" aria-label="Moyen de paiement" style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+<div role="radiogroup" aria-label="Moyen de paiement" style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 12px">
 <sc-for list="{{pay}}" as="m" hint-placeholder-count="5">
 <button type="button" class="opt" role="radio" aria-checked="{{m.checked}}" onClick="{{m.pick}}" style="min-height: 76px; padding: 14px 16px; border-radius: 16px; border: 2px solid {{m.border}}; background: {{m.bg}}; text-align: left; display: flex; align-items: center; gap: 12px">
 <span style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: {{m.color}}; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px">{{m.short}}</span>

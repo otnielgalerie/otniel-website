@@ -1,3 +1,4 @@
+import './mobile.css';
 export const metadata = {
   title: { default: 'Otniel Galerie — Art africain contemporain à Abidjan', template: '%s · Otniel Galerie' },
   description: "Statues lumineuses, masques monumentaux, lampes en wax : découvrez et achetez les œuvres de Sadia Guy Otniel, à Abidjan.",

@@ -86,9 +86,31 @@ function styleObj(s, scope) {
   return '{{' + props.join(', ') + '}}';
 }
 
+// Classes "mobile" déduites du style en ligne (voir app/mobile.css)
+function mobileClasses(style) {
+  const s = style.replace(/\s+/g, ' ');
+  const c = [];
+  const g = s.match(/grid-template-columns: ?([^;]+)/);
+  if (g && !/auto-fi(ll|t)/.test(g[1]) && !/\{\{/.test(g[1]) && !/^auto /.test(g[1].trim())) c.push(/repeat\(4/.test(g[1]) ? 'm-g2' : 'm-g1');
+  const p = s.match(/(?:^|;) ?padding: ?(\d+)(?:px)? (\d+)px/);
+  if (p && +p[2] >= 28) c.push('m-px');
+  if (p && +p[1] >= 72) c.push('m-py');
+  const f = s.match(/font-size: ?clamp\((\d+)px/);
+  if (f) { const n = +f[1]; if (n >= 52) c.push('m-h1'); else if (n >= 36) c.push('m-h2'); else if (n >= 26) c.push('m-h3'); }
+  const gp = s.match(/(?:^|;) ?gap: ?(\d+)px(?: (\d+)px)?/);
+  if (gp && (+gp[1] >= 48 || +(gp[2] || 0) >= 48)) c.push('m-gap');
+  if (/(?:^|;) ?(?:min-)?width: ?(3[4-9]\d|[4-9]\d\d|\d{4})px/.test(s)) c.push('m-w');
+  return c;
+}
+
 function attrs(el, scope) {
   const out = [];
   const tag = el.name;
+  if (el.attribs && el.attribs.style) {
+    let mc = mobileClasses(el.attribs.style);
+    if (el.attribs.role === 'tablist' || el.attribs.role === 'radiogroup') mc = mc.filter((x) => x !== 'm-g1');
+    if (mc.length) el.attribs.class = ((el.attribs.class || '') + ' ' + mc.join(' ')).trim();
+  }
   for (const [rawName, rawVal] of Object.entries(el.attribs || {})) {
     let name = rawName;
     if (name.startsWith('hint-')) continue;

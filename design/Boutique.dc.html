@@ -87,7 +87,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #B8461A;outline-offset:3p
 </div>
 <p style="flex: 0 1 380px; margin: 0; font-size: 16px; line-height: 1.8; color: #5A3A30">Chaque pièce est façonnée à la main dans l'atelier d'Abidjan. Examinez-la de près, imaginez-la sur votre mur, puis ajoutez-la à votre sélection.</p>
 </div>
-<div role="group" aria-label="Filtrer par catégorie" style="margin-top: 56px; padding-top: 28px; border-top: 1px solid #E2D0BE; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<div role="group" class="m-chips" aria-label="Filtrer par catégorie" style="margin-top: 56px; padding-top: 28px; border-top: 1px solid #E2D0BE; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
 <sc-for list="{{chips}}" as="c" hint-placeholder-count="7">
 <button class="chip" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase">{{c.label}}</button>
 </sc-for>
@@ -95,7 +95,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #B8461A;outline-offset:3p
 </div>
 </section>
 
-<main class="{{gCls}}" style="max-width: 1280px; margin: 0 auto; padding: 0 32px 80px">
+<main class="{{gCls}} m-shop" style="max-width: 1280px; margin: 0 auto; padding: 0 32px 80px">
 <sc-for list="{{blocks}}" as="b" hint-placeholder-count="3">
 <sc-if value="{{b.isRow}}" hint-placeholder-val="{{ true }}">
 <div class="{{b.rowCls}}">
@@ -167,7 +167,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #B8461A;outline-offset:3p
 <div class="{{iCls}}" role="dialog" aria-modal="true" aria-label="{{o.name}}" onKeyDown="{{onDialogKey}}" style="position: fixed; inset: 0; z-index: 70">
 <div class="ibg" onClick="{{closeImm}}" style="position: absolute; inset: 0; background: rgba(62,29,19,.4)"></div>
 <div class="ipanel" style="position: absolute; inset: 14px; background: #FBF5EE; overflow: auto; display: flex; flex-wrap: wrap">
-<div style="position: relative; flex: 1 1 560px; min-width: 0; min-height: min(86vh, 860px); background: #F1E6D9; overflow: hidden">
+<div class="m-ipimg" style="position: relative; flex: 1 1 560px; min-width: 0; min-height: min(86vh, 860px); background: #F1E6D9; overflow: hidden">
 <div class="stagepane" aria-hidden="{{artHidden}}" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 40px; opacity: {{artO}}; pointer-events: {{artPE}}">
 <div class="{{vfCls}}" onPointerMove="{{onLens}}" onPointerDown="{{onLens}}" onPointerLeave="{{onLensOff}}" onPointerUp="{{onLensUp}}" style="position: relative; display: inline-block; line-height: 0; touch-action: none; cursor: zoom-in">
 <img ref="{{setFimg}}" src="{{o.img}}" alt="{{o.name}}" draggable="false" style="display: block; max-width: 100%; max-height: min(76vh, 760px); width: auto; height: auto; opacity: 0; transform-origin: 0 0; box-shadow: 0 40px 80px -40px rgba(62,29,19,.55)">
