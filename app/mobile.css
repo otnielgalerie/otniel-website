@@ -57,7 +57,7 @@
 
   /* ---------- Accueil ---------- */
   .m-hero { height: auto !important; min-height: 0 !important; }
-  .m-herologo { display: none !important; }
+  .m-herologo { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); padding: 0 !important; }
   .m-hero .stage { min-height: 0 !important; height: 62svh; max-height: 520px; margin-top: 112px; }
   .m-hero .stage img.art { height: min(360px, 44svh) !important; }
   .m-cartel { width: auto !important; flex: 1 1 auto; min-width: 0; }

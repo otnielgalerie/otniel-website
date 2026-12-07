@@ -84,10 +84,10 @@ button:focus-visible,a:focus-visible{outline:2px solid #B8461A;outline-offset:3p
 </header>
 
 <div class="m-herologo" style="padding: 100px 24px 0; text-align: center">
-<h1 class="{{heroLogoCls}}" aria-label="Otniel Galerie" style="margin: 0; display: inline-flex; align-items: center; gap: 18px; color: #6B3626">
+<h1 class="{{heroLogoCls}}" style="margin: 0; display: inline-flex; align-items: center; gap: 18px; color: #6B3626">
 <svg width="64" height="64" viewBox="0 0 100 100" aria-hidden="true"><circle class="hring" cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="14" transform="rotate(-90 50 50)"></circle><circle class="hpupil" cx="61" cy="39" r="8" fill="#B8461A"></circle></svg>
 <span class="hword" aria-hidden="true" style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4vw, 56px)">Otniel</span><span style="margin-top: 6px; font-weight: 700; font-size: 11px; letter-spacing: .6em">GALERIE</span></span>
-</h1>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Otniel Galerie — galerie d’art africain contemporain à Abidjan</span></h1>
 </div>
 
 <div class="stage" ref="{{setStage}}" tabindex="0" role="region" aria-roledescription="carrousel" aria-label="Collection : glissez ou utilisez les flèches gauche et droite pour tourner, touchez l'œuvre centrale pour l'observer" onPointerDown="{{onDown}}" onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerCancel="{{onUp}}" onKeyDown="{{onKey}}" style="position: relative; flex: 1 1 auto; min-height: 420px; perspective: 1400px; perspective-origin: 50% 42%">
