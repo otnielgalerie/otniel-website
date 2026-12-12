@@ -182,13 +182,9 @@ class Component extends DCLogic {
     const canOnline = !!s.onlineOk && s.items.length > 0 && s.items.every((x) => x.id && x.priceN);
     const payDefs = [
       ...(canOnline ? [['online', 'Payer en ligne maintenant', 'PAY', '#1F5E46']] : []),
-      ['om', 'Orange Money', 'OM', '#C2410C'],
-      ['mtn', 'MTN MoMo', 'MTN', '#7A5A00'],
-      ['moov', 'Moov Money', 'MV', '#1D4ED8'],
-      ['wave', 'Wave', 'W', '#0369A1'],
       ['cash', 'Espèces à la livraison', '€', '#6B3626']
     ];
-    const payId = s.pay === 'online' && !canOnline ? 'om' : s.pay;
+    const payId = s.pay === 'online' && !canOnline ? 'cash' : s.pay;
     const online = payId === 'online';
     const pay = payDefs.map(([id, label, short, color]) => {
       const on = payId === id;
@@ -212,7 +208,7 @@ class Component extends DCLogic {
       onTel: (e) => { f.tel = e.target.value; rerender(); },
       onMail: (e) => { f.mail = e.target.value; rerender(); },
       mailLabel: online ? 'E-mail * (pour le reçu de paiement)' : 'E-mail (facultatif)', mailErr: mailBad, mailInv: mailBad ? 'true' : 'false',
-      payIntro: online ? 'Vous êtes redirigé vers la page sécurisée SasPay pour régler ' + og.fmt(known0) + '. Les frais de livraison, selon la commune, se règlent à la livraison.' : (canOnline ? 'Ou réglez plus tard : la galerie vous contacte pour confirmer la commande, puis vous payez par le moyen choisi.' : 'Une ou plusieurs œuvres sont « prix sur demande » : la galerie vous contacte pour confirmer le prix, puis vous réglez par le moyen choisi.'),
+      payIntro: online ? 'Vous êtes redirigé vers la page sécurisée SasPay pour régler ' + og.fmt(known0) + '. Les frais de livraison, selon la commune, se règlent à la livraison.' : (canOnline ? 'Ou réglez en espèces à la livraison : la galerie vous appelle d’abord pour confirmer la commande.' : 'Une ou plusieurs œuvres sont « prix sur demande » : la galerie vous appelle pour confirmer le prix, puis vous réglez à la livraison.'),
       failMsg: s.failMsg || 'L\'envoi n\'a pas abouti.',
       onCommune: (e) => { f.commune = e.target.value; },
       onAdr: (e) => { f.adr = e.target.value; },
