@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
+.buytab{box-shadow:0 6px 16px -6px rgba(184,70,26,.7);animation:buyglow 2.4s ease-in-out 600ms 3;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms ease}.buytab:hover{background-color:#9E3A13!important}.buytab:active{transform:scale(.97)}@keyframes buyglow{0%,100%{box-shadow:0 6px 16px -6px rgba(184,70,26,.7)}50%{box-shadow:0 0 0 6px rgba(184,70,26,.18),0 6px 16px -6px rgba(184,70,26,.7)}}@media (prefers-reduced-motion: reduce){.buytab{animation:none}}
 body{margin:0;background:#FBF5EE}
 *{box-sizing:border-box}
 a{color:#6B3626;text-decoration:none}a:hover{color:#B8461A}
@@ -195,7 +196,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #B8461A;outline-offset:3p
 <sc-if value="{{o.hasSw}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Couleurs" style="margin-top: 18px; display: flex; align-items: center; gap: 16px"><sc-for list="{{o.sw}}" as="s" hint-placeholder-count="3"><button class="sw" onClick="{{s.pick}}" aria-label="Couleur : {{s.label}}" aria-pressed="{{s.pressed}}" style="background: {{s.color}}; box-shadow: 0 0 0 2px #FBF5EE, 0 0 0 3.5px {{s.ring}}"></button></sc-for><span style="font-size: 13px; color: #8A5A44">{{o.vlabel}}</span></div></sc-if>
 <div role="tablist" aria-label="Modes de vue" style="position: relative; margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #DCC7B2; border-radius: 999px; padding: 4px">
 <span class="tabind" aria-hidden="true" style="position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 999px; background: #6B3626; transform: translateX({{tabX}})"></span>
-<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="position: relative; min-height: 44px; border: 0; background: transparent; color: {{t.fg}}; font-size: 12px; font-weight: 700; letter-spacing: .06em">{{t.label}}</button></sc-for>
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button role="tab" class="{{t.cls}}" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="position: relative; min-height: 44px; border: 0; border-radius: 999px; background: {{t.bg}}; color: {{t.fg}}; font-size: 12px; font-weight: {{t.fw}}; letter-spacing: .06em">{{t.label}}</button></sc-for>
 </div>
 <div style="display: grid; margin-top: 28px">
 <div class="pane" aria-hidden="{{p1h}}" style="grid-area: 1 / 1; opacity: {{p1o}}; transform: translateY({{p1y}}); pointer-events: {{p1pe}}">
@@ -376,7 +377,7 @@ class Component extends DCLogic {
       hasSw: p.variants.length > 1, vlabel: v.label,
       sw: p.variants.map((w, j) => ({ label: w.label, color: w.color, pressed: j === i ? 'true' : 'false', ring: j === i ? '#6B3626' : 'transparent', pick: () => this.pickV(p, j) })),
       open: () => this.open(p.id),
-      buy: () => this.open(p.id, 'acquerir')
+      buy: () => this.open(p.id)
     };
   }
   /* ---- Ouverture : FLIP de la vignette vers la vue d'immersion ---- */
@@ -491,9 +492,9 @@ class Component extends DCLogic {
       hlabel: realDims ? realDims : '≈ ' + h + ' cm',
       scaleNote: realDims ? 'Dimensions réelles : ' + realDims + '.' : 'Taille indicative : les dimensions exactes vous seront confirmées.'
     });
-    const modes = [['oeuvre', 'L’œuvre'], ['interieur', 'Dans un intérieur'], ['acquerir', 'Acquérir']];
+    const modes = [['oeuvre', 'L’œuvre'], ['interieur', 'Dans un intérieur'], ['acquerir', 'Acheter']];
     const mi = modes.findIndex((m) => m[0] === mode);
-    const tabs = modes.map(([id, label]) => ({ label, sel: id === mode ? 'true' : 'false', fg: id === mode ? '#FBF5EE' : '#6B3626', pick: () => { this.lensHide(); this.setState({ mode: id }); } }));
+    const tabs = modes.map(([id, label]) => { const buy = id === 'acquerir', on = id === mode; return { label: buy ? label + ' →' : label, sel: on ? 'true' : 'false', fg: on || buy ? '#FBF5EE' : '#6B3626', bg: buy && !on ? '#B8461A' : 'transparent', cls: buy && !on ? 'buytab' : '', fw: buy ? '800' : '700', pick: () => { this.lensHide(); this.setState({ mode: id }); } }; });
     const pane = (on) => ({ o: on ? 1 : 0, y: on ? '0px' : '8px', pe: on ? 'auto' : 'none', h: on ? 'false' : 'true' });
     const P1 = pane(mode === 'oeuvre'), P2 = pane(mode === 'interieur'), P3 = pane(mode === 'acquerir');
     const wl = [['creme', 'Crème', '#F1E6D9'], ['terra', 'Terracotta', '#C26E4A'], ['argile', 'Argile', '#B49A80']];
