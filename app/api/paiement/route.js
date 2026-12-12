@@ -40,7 +40,7 @@ export async function POST(req) {
     return NextResponse.json({ ok: false, error: 'prix_sur_demande' }, { status: 400 });
   }
   const { data: rows, error: e1 } = await db.from('oeuvres').select('id, nom, prix, statut, visible').in('id', ids);
-  if (e1) return NextResponse.json({ ok: false, error: 'base_indisponible' }, { status: 502 });
+  if (e1) return NextResponse.json({ ok: false, error: 'base_indisponible', detail: String(e1.message || '').slice(0, 200) }, { status: 502 });
   const map = new Map((rows || []).map((r) => [r.id, r]));
   let total = 0;
   const articles = [];
@@ -61,9 +61,11 @@ export async function POST(req) {
     total_connu: total, articles, paiement_statut: 'en_attente'
   };
   const { data: cmd, error: e2 } = await db.from('commandes').insert(row).select('id').single();
-  if (e2 || !cmd) return NextResponse.json({ ok: false, error: 'commande_non_enregistree' }, { status: 502 });
+  if (e2 || !cmd) return NextResponse.json({ ok: false, error: 'commande_non_enregistree', detail: String((e2 && e2.message) || '').slice(0, 200) }, { status: 502 });
 
-  const r = await saspay('/checkout-sessions/', {
+  let r;
+  try {
+    r = await saspay('/checkout-sessions/', {
     method: 'POST',
     body: {
       amount: total.toFixed(2),
@@ -76,11 +78,18 @@ export async function POST(req) {
       return_url: SITE_URL + '/panier/retour?ref=' + encodeURIComponent(ref),
       metadata: { ref, commande_id: cmd.id }
     }
-  });
+    });
+  } catch (e) {
+    r = { ok: false, status: 0, data: null, raw: { message: String(e && e.message || e) } };
+  }
   const url = r.data && r.data.checkout_url;
   if (!r.ok || !url) {
     await db.from('commandes').update({ paiement_statut: 'echouee', note: (row.note ? row.note + ' — ' : '') + 'Session SasPay non créée (' + r.status + ')' }).eq('id', cmd.id);
-    return NextResponse.json({ ok: false, error: 'saspay_indisponible', ref }, { status: 502 });
+    const raw = r.raw || {};
+    const msg = raw.message || raw.detail || raw.error || (raw.errors && JSON.stringify(raw.errors)) || '';
+    const detail = 'SasPay ' + r.status + (msg ? ' : ' + (typeof msg === 'string' ? msg : JSON.stringify(msg)) : '');
+    console.error('[saspay] checkout', r.status, JSON.stringify(raw).slice(0, 500));
+    return NextResponse.json({ ok: false, error: 'saspay_indisponible', ref, detail: detail.slice(0, 240) }, { status: 502 });
   }
   await db.from('commandes').update({ saspay_session_id: r.data.id || null }).eq('id', cmd.id);
   return NextResponse.json({ ok: true, ref, total, checkout_url: url });
