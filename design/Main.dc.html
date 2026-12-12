@@ -11,6 +11,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
+.drawer{transform:translateX(105%);visibility:hidden;transition:transform 300ms cubic-bezier(.32,.72,0,1),visibility 0s linear 300ms}
+.drawer.dopen{transform:translateX(0);visibility:visible;transition:transform 520ms cubic-bezier(.32,.72,0,1)}
+.dbg{opacity:0;transition:opacity 260ms ease}.dbg.dopen{opacity:1;transition:opacity 400ms cubic-bezier(.23,1,.32,1)}
+@media (prefers-reduced-motion: reduce){.drawer,.drawer.dopen{transform:none;transition:opacity 150ms ease,visibility 0s linear 150ms;opacity:0}.drawer.dopen{opacity:1;transition:opacity 150ms ease}}
+
 body{margin:0;background:#FBF5EE}
 *{box-sizing:border-box}
 a{color:#6B3626;text-decoration:none}a:hover{color:#B8461A}
@@ -79,7 +84,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #B8461A;outline-offset:3p
 <nav aria-label="Navigation principale" style="pointer-events: auto; display: flex; flex-wrap: wrap; gap: 6px 30px; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase">
 <a href="#galerie" style="color: #B8461A">Accueil</a><a href="Boutique.dc.html">Boutique</a><a href="Photographie.dc.html">Photographie</a><a href="Artiste.dc.html">L'artiste</a><a href="Actualites.dc.html">Actualités</a><a href="Contact.dc.html">Contact</a>
 </nav>
-<a href="Paiement.dc.html" aria-label="Panier" style="pointer-events: auto; position: relative; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #6B3626; color: #FBF5EE"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span class="{{bumpClass}}" style="position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #B8461A; color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; line-height: 1">{{cartCount}}</span></a>
+<button type="button" onClick="{{openDrawer}}" aria-label="Voir ma sélection ({{cartCount}})" style="pointer-events: auto; border: 0; cursor: pointer; position: relative; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #6B3626; color: #FBF5EE"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span class="{{bumpClass}}" style="position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #B8461A; color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; line-height: 1">{{cartCount}}</span></button>
 </div>
 </header>
 
@@ -241,8 +246,32 @@ button:focus-visible,a:focus-visible{outline:2px solid #B8461A;outline-offset:3p
 <div role="status" aria-live="polite" class="toast" style="position: fixed; right: 24px; bottom: 24px; z-index: 90; display: flex; align-items: center; gap: 14px; padding: 12px 12px 12px 14px; border-radius: 18px; background: #3E1D13; color: #FBF5EE; box-shadow: 0 24px 48px -16px rgba(62,29,19,.55); opacity: {{toastO}}; transform: translateY({{toastY}}); pointer-events: {{toastPE}}">
 <img src="{{toastImg}}" alt="" style="width: 48px; height: 48px; border-radius: 10px; object-fit: cover">
 <div style="min-width: 0"><div style="font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #E2A93B">Ajouté au panier</div><div style="font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; line-height: 1.15">{{toastName}}</div></div>
-<a href="Paiement.dc.html" style="margin-left: 8px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #B8461A; color: #fff; font-weight: 700; font-size: 14px">Voir le panier</a>
+<button type="button" onClick="{{openDrawer}}" style="border: 0; cursor: pointer; margin-left: 8px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #B8461A; color: #fff; font-weight: 700; font-size: 14px">Voir le panier</button>
 </div>
+<!-- Tiroir : aperçu de la sélection -->
+<div class="dbg {{dCls}}" onClick="{{closeDrawer}}" style="position: fixed; inset: 0; z-index: 94; background: rgba(62,29,19,.3); pointer-events: {{dPE}}"></div>
+<aside class="drawer {{dCls}}" role="dialog" aria-modal="true" aria-label="Ma sélection" aria-hidden="{{dHidden}}" onKeyDown="{{onDrawerKey}}" style="position: fixed; top: 0; bottom: 0; right: 0; z-index: 95; width: min(440px, 100vw); background: #FBF5EE; color: #6B3626; box-shadow: -30px 0 60px -30px rgba(62,29,19,.45); display: flex; flex-direction: column">
+<div style="padding: 28px 28px 20px; border-bottom: 1px solid #E2D0BE; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+<div><div style="font-size: 11px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: #B8461A">{{cartCount}} œuvre(s)</div><div style="margin-top: 6px; font-family: 'Cormorant Garamond', serif; font-size: 32px; line-height: 1">Ma sélection</div></div>
+<button type="button" ref="{{setDClose}}" onClick="{{closeDrawer}}" aria-label="Fermer la sélection" style="flex: none; width: 44px; height: 44px; border: 1px solid #DCC7B2; border-radius: 50%; background: transparent; color: #6B3626; display: grid; place-items: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+</div>
+<div style="flex: 1; overflow: auto; padding: 8px 28px">
+<sc-if value="{{selEmpty}}" hint-placeholder-val="{{ true }}"><p style="margin: 40px 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: #8A5A44">Votre sélection est encore vide. Ajoutez une œuvre depuis la galerie ou la boutique.</p></sc-if>
+<sc-for list="{{sel}}" as="r" hint-placeholder-count="0">
+<div style="display: flex; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid #EADBC8">
+<img src="{{r.img}}" alt="" style="flex: none; width: 72px; height: 90px; object-fit: cover; background: #EADCCC">
+<div style="flex: 1; min-width: 0"><div style="font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.1">{{r.name}}</div><div style="margin-top: 4px; font-size: 12px; color: #8A5A44">{{r.detail}}</div><div style="margin-top: 6px; font-size: 14px; font-weight: 700">{{r.price}}</div></div>
+<button type="button" onClick="{{r.remove}}" aria-label="Retirer {{r.name}}" style="flex: none; width: 44px; height: 44px; border: 0; background: transparent; color: #8A5A44; display: grid; place-items: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path></svg></button>
+</div>
+</sc-for>
+</div>
+<div style="padding: 22px 28px 28px; border-top: 1px solid #E2D0BE">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 13px; color: #8A5A44">Total</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 34px">{{selTotal}}</span></div>
+<sc-if value="{{selDevis}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 4px; text-align: right; font-size: 12px; color: #B8461A">{{selDevisNote}}</div></sc-if>
+<sc-if value="{{selHas}}" hint-placeholder-val="{{ true }}"><a href="Paiement.dc.html" style="margin-top: 18px; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 999px; background: #6B3626; color: #FBF5EE; font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase">Finaliser l'acquisition</a></sc-if>
+<button type="button" onClick="{{closeDrawer}}" style="margin-top: 8px; width: 100%; min-height: 48px; border: 0; background: transparent; color: #6B3626; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; cursor: pointer">Poursuivre la visite</button>
+</div>
+</aside>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4500}}'>
@@ -271,6 +300,10 @@ class Component extends DCLogic {
     this.enter = () => this.openDoors();
     this.close = () => this.closeFocus();
     this.onDialogKey = (e) => { if (e.key === 'Escape') this.closeFocus(); };
+    this.openDrawer = () => { this.setState({ drawer: true, items: og.getCart() }); setTimeout(() => { if (this.dClose) this.dClose.focus(); }, 60); };
+    this.closeDrawer = () => this.setState({ drawer: false });
+    this.onDrawerKey = (e) => { if (e.key === 'Escape') this.closeDrawer(); };
+    this.setDClose = (el) => { if (el) this.dClose = el; };
     this.prev = () => this.step1(-1);
     this.next = () => this.step1(1);
     this.observe = () => this.openFocus(this.state.ci);
@@ -299,8 +332,8 @@ class Component extends DCLogic {
   vis(f) { f = f || this.state.filter; return this.data().filter((d) => f === 'all' || d.tags.indexOf(f) >= 0); }
   componentDidMount() {
     this.renderArc();
-    this.setState({ cart: og.getCart().length });
-    this.unCart = og.onCart((items) => this.setState({ cart: items.length }));
+    this.setState({ cart: og.getCart().length, items: og.getCart() });
+    this.unCart = og.onCart((items) => this.setState({ cart: items.length, items }));
     og.loadActualites(3).then((news) => { if (!this.dead && news.length) this.setState({ news }); });
     og.loadOeuvres().then((rows) => {
       if (!rows || this.dead) return;
@@ -562,7 +595,12 @@ class Component extends DCLogic {
       cartelCls: 'sw' + this.state.dir + (this.state.sw ? 1 : 0),
       prevO: 1, nextO: 1,
       f, hasFocus: fi !== null, fCls: this.state.fOpen ? 'f-open' : '',
-      featured, cartCount: this.state.cart, news, hasNews: news.length > 0, noNews: news.length === 0,
+      featured, cartCount: this.state.cart,
+      ...(() => { const it = this.state.items || [], dOpen = !!this.state.drawer; const known = it.reduce((a, x) => a + (x.priceN || 0), 0), devis = it.filter((x) => !x.priceN).length;
+        return { sel: it.map((row) => ({ name: row.name, detail: row.detail || '', img: row.img, price: row.priceN ? og.fmt(row.priceN) + (row.suffix || '') : 'Prix sur demande', remove: () => og.setCart(it.filter((x) => x.k !== row.k)) })),
+          selEmpty: it.length === 0, selHas: it.length > 0, selTotal: known ? og.fmt(known) : '—', selDevis: devis > 0, selDevisNote: '+ ' + devis + ' œuvre(s) au prix sur demande',
+          dCls: dOpen ? 'dopen' : '', dPE: dOpen ? 'auto' : 'none', dHidden: dOpen ? 'false' : 'true',
+          openDrawer: this.openDrawer, closeDrawer: this.closeDrawer, onDrawerKey: this.onDrawerKey, setDClose: this.setDClose }; })(), news, hasNews: news.length > 0, noNews: news.length === 0,
       toastO: on ? 1 : 0, toastY: on ? '0px' : 'calc(100% + 40px)', toastPE: on ? 'auto' : 'none',
       toastName: this.state.tName || '', toastImg: this.state.tImg || all[0].img,
       bumpClass: this.state.bump === undefined ? '' : (this.state.bump ? 'bumpA' : 'bumpB')
