@@ -12,6 +12,11 @@ function newRef() {
   return 'OG-' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
 }
 
+// Indique au site si le paiement en ligne est activé (clés présentes dans Vercel).
+export async function GET() {
+  return NextResponse.json({ actif: Boolean(saspayKey() && process.env.SUPABASE_SERVICE_ROLE_KEY) });
+}
+
 // Crée la commande puis une session de paiement SasPay ; renvoie l'adresse de paiement.
 export async function POST(req) {
   if (!saspayKey()) return NextResponse.json({ ok: false, error: 'paiement_non_configure' }, { status: 503 });

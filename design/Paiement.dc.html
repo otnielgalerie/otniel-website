@@ -159,6 +159,7 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     this.setState({ items: og.getCart(), ready: true });
+    fetch('/api/paiement', { cache: 'no-store' }).then((r) => r.json()).then((j) => this.setState({ onlineOk: !!(j && j.actif) })).catch(() => {});
     this.unCart = og.onCart((items) => this.setState({ items }));
   }
   componentWillUnmount() { if (this.unCart) this.unCart(); }
@@ -178,7 +179,7 @@ class Component extends DCLogic {
       return { title, sub, checked: on ? 'true' : 'false', border: on ? '#B8461A' : '#E5D4C2', bg: on ? '#FFF7F0' : '#fff', dot: on ? '#B8461A' : 'transparent', pick: () => this.setState({ ship: id }) };
     });
     const known0 = s.items.reduce((a, x) => a + (x.priceN || 0), 0);
-    const canOnline = s.items.length > 0 && s.items.every((x) => x.id && x.priceN);
+    const canOnline = !!s.onlineOk && s.items.length > 0 && s.items.every((x) => x.id && x.priceN);
     const payDefs = [
       ...(canOnline ? [['online', 'Payer en ligne maintenant', 'PAY', '#1F5E46']] : []),
       ['om', 'Orange Money', 'OM', '#C2410C'],
