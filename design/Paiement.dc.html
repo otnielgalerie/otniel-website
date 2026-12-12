@@ -223,7 +223,8 @@ class Component extends DCLogic {
       firstName: (f.name.trim().split(/\s+/)[0] || ''), ref: s.ref, waDone: og.waLink(this.summary(s.ref)),
       order: () => {
         if (s.busy) return;
-        if (!f.name.trim() || !f.tel.trim() || (online && !mailOk)) { this.setState({ tried: true }); return; }
+        const mailNow = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.mail.trim());
+        if (!f.name.trim() || !f.tel.trim() || (online && !mailNow)) { this.setState({ tried: true }); return; }
         if (online) {
           this.setState({ busy: true, failed: false, failMsg: '' });
           const msgs = {
