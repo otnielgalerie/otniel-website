@@ -121,7 +121,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #B8461A;outline-offset:3p
 <sc-if value="{{c.hasOld}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #8A5A44; text-decoration: line-through">{{c.old}}</span></sc-if>
 <sc-if value="{{c.hasNote}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: #B8461A">{{c.note}}</span></sc-if>
 </div>
-<button class="examine" onClick="{{c.open}}" style="margin-top: 12px; min-height: 44px; padding: 0; border: 0; background: transparent; color: #6B3626; font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 10px"><span style="border-bottom: 1px solid currentColor; padding-bottom: 3px">Examiner l'œuvre</span><span class="arr" aria-hidden="true">→</span></button>
+<button class="examine" onClick="{{c.buy}}" style="margin-top: 12px; min-height: 44px; padding: 0; border: 0; background: transparent; color: #6B3626; font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 10px"><span style="border-bottom: 1px solid currentColor; padding-bottom: 3px">Acheter</span><span class="arr" aria-hidden="true">→</span></button>
 </div>
 </article>
 </sc-for>
@@ -139,7 +139,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #B8461A;outline-offset:3p
 <div style="margin-top: 24px; padding: 16px 0; border-top: 1px solid #E2D0BE; border-bottom: 1px solid #E2D0BE; font-size: 14px; line-height: 1.7; color: #7A4A38">{{b.medium}}<br>{{b.meta}}</div>
 <div style="margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
 <span style="font-weight: 700; font-size: 18px">{{b.price}}</span>
-<button onClick="{{b.open}}" style="min-height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background: #6B3626; color: #FBF5EE; font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase">Examiner l'œuvre</button>
+<button onClick="{{b.buy}}" style="min-height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background: #6B3626; color: #FBF5EE; font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase">Acheter</button>
 </div>
 </div>
 </section>
@@ -375,16 +375,17 @@ class Component extends DCLogic {
       imgs: p.variants.map((w, j) => ({ src: w.img, pos: w.pos || p.pos || 'center', o: j === i ? 1 : 0, alt: j === i ? p.name + (w.label ? ' — ' + w.label : '') : '' })),
       hasSw: p.variants.length > 1, vlabel: v.label,
       sw: p.variants.map((w, j) => ({ label: w.label, color: w.color, pressed: j === i ? 'true' : 'false', ring: j === i ? '#6B3626' : 'transparent', pick: () => this.pickV(p, j) })),
-      open: () => this.open(p.id)
+      open: () => this.open(p.id),
+      buy: () => this.open(p.id, 'acquerir')
     };
   }
   /* ---- Ouverture : FLIP de la vignette vers la vue d'immersion ---- */
-  open(pid) {
+  open(pid, mode) {
     if (this.state.open !== null) return;
     clearTimeout(this.ct);
     const src = this.root ? this.root.querySelector('[data-pid="' + pid + '"] .imgbox') : null;
     this.srcRect = src ? src.getBoundingClientRect() : null;
-    this.setState({ open: pid, iOpen: false, mode: 'oeuvre', fin: 0 });
+    this.setState({ open: pid, iOpen: false, mode: mode || 'oeuvre', fin: 0 });
   }
   flipIn() {
     const el = this.fimg, a = this.srcRect;
