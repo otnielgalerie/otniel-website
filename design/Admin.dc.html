@@ -527,7 +527,7 @@ class Component extends DCLogic {
       return {
         ref: o.ref, client: o.client_nom, city: o.livraison === 'pickup' ? 'Retrait à la galerie' : (o.commune || ''), tel: o.client_tel, email: o.client_email || '—',
         ship: o.livraison === 'pickup' ? 'Retrait à la galerie' : 'Livraison à domicile', adr: o.livraison === 'pickup' ? '—' : [o.commune, o.adresse].filter(Boolean).join(', ') || '—',
-        pay: o.paiement || '—', note: o.note || '—', date: fdate(o.created_at),
+        pay: (o.paiement || '—') + (o.paiement_statut === 'payee' ? ' — payé ✓' + (o.paye_le ? ' le ' + fdate(o.paye_le) : '') : o.paiement_statut === 'en_attente' ? ' — en attente (non payé)' : o.paiement_statut === 'echouee' ? ' — échec, non payé' : o.paiement_statut === 'annulee' ? ' — abandonné, non payé' : ''), note: o.note || '—', date: fdate(o.created_at),
         item: arts.length ? arts[0].nom + (arts.length > 1 ? ' + ' + (arts.length - 1) : '') : '—', img: (arts[0] && arts[0].img) || '',
         arts: arts.map((a) => ({ nom: a.nom, detail: a.detail || '', img: a.img || '', prix: a.prix ? fmt(a.prix) : 'Sur demande' })),
         amount: o.total_connu ? fmt(o.total_connu) + (arts.some((a) => !a.prix) ? ' + devis' : '') : 'Sur devis',

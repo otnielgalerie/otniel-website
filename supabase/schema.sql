@@ -189,3 +189,28 @@ grant select on public.oeuvres, public.actualites to anon, authenticated;
 grant insert on public.commandes, public.messages, public.liste_attente_photo to anon, authenticated;
 grant select, insert, update, delete on public.oeuvres, public.commandes, public.messages, public.rendez_vous, public.actualites, public.liste_attente_photo, public.admins to authenticated;
 grant execute on function public.is_admin() to anon, authenticated;
+
+-- Paiement en ligne SasPay (ajout du 12/12/2026)
+alter table public.commandes add column if not exists paiement_statut text
+  check (paiement_statut is null or paiement_statut in ('en_attente','payee','echouee','annulee'));
+alter table public.commandes add column if not exists saspay_session_id text;
+alter table public.commandes add column if not exists saspay_transaction_id text;
+alter table public.commandes add column if not exists paye_le timestamptz;
+
+-- Une commande créée depuis le navigateur ne peut jamais se déclarer « payée » :
+-- seul le serveur (clé service_role), après vérification auprès de SasPay, le peut.
+create or replace function public.commandes_insert_guard() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if coalesce(auth.role(), 'anon') <> 'service_role' then
+    new.statut := 'nouvelle';
+    new.paiement_statut := null;
+    new.saspay_session_id := null;
+    new.saspay_transaction_id := null;
+    new.paye_le := null;
+  end if;
+  return new;
+end $$;
+drop trigger if exists commandes_insert_guard on public.commandes;
+create trigger commandes_insert_guard before insert on public.commandes
+  for each row execute function public.commandes_insert_guard();

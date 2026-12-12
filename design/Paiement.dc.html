@@ -91,7 +91,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px">
 <label class="field">Nom complet *<input type="text" autocomplete="name" placeholder="Ex. Aya Kouassi" onInput="{{onName}}" aria-invalid="{{nameInv}}"><sc-if value="{{nameErr}}" hint-placeholder-val="{{ false }}"><span class="err">Indiquez votre nom.</span></sc-if></label>
 <label class="field">Téléphone *<input type="tel" autocomplete="tel" placeholder="+225 07 00 00 00 00" onInput="{{onTel}}" aria-invalid="{{telInv}}"><sc-if value="{{telErr}}" hint-placeholder-val="{{ false }}"><span class="err">Indiquez un numéro pour vous joindre.</span></sc-if></label>
-<label class="field" style="grid-column: 1 / -1">E-mail (facultatif)<input type="email" autocomplete="email" placeholder="vous@exemple.com" onInput="{{onMail}}"></label>
+<label class="field" style="grid-column: 1 / -1">{{mailLabel}}<input type="email" autocomplete="email" placeholder="vous@exemple.com" onInput="{{onMail}}" aria-invalid="{{mailInv}}"><sc-if value="{{mailErr}}" hint-placeholder-val="{{ false }}"><span class="err">Indiquez une adresse e-mail valide : SasPay y envoie votre reçu de paiement.</span></sc-if></label>
 </div>
 </div>
 
@@ -115,12 +115,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 <div style="padding: 32px; border-radius: 24px; background: #fff; border: 1px solid #F0E3D4">
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 32px">3. Paiement souhaité</h2>
-<p style="margin: 8px 0 0; font-size: 15px; color: #6B4A4F">Aucun paiement n'est demandé maintenant. La galerie vous contacte pour confirmer la commande, puis vous réglez par le moyen choisi.</p>
+<p style="margin: 8px 0 0; font-size: 15px; color: #6B4A4F">{{payIntro}}</p>
 <div role="radiogroup" aria-label="Moyen de paiement" style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 12px">
-<sc-for list="{{pay}}" as="m" hint-placeholder-count="5">
+<sc-for list="{{pay}}" as="m" hint-placeholder-count="6">
 <button type="button" class="opt" role="radio" aria-checked="{{m.checked}}" onClick="{{m.pick}}" style="min-height: 76px; padding: 14px 16px; border-radius: 16px; border: 2px solid {{m.border}}; background: {{m.bg}}; text-align: left; display: flex; align-items: center; gap: 12px">
 <span style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: {{m.color}}; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px">{{m.short}}</span>
-<span style="font-weight: 800; font-size: 14px; color: #6B3626; line-height: 1.25">{{m.label}}</span>
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 800; font-size: 14px; color: #6B3626; line-height: 1.25">{{m.label}}</span><sc-if value="{{m.sub}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #6B4A4F; line-height: 1.35">{{m.sub}}</span></sc-if></span>
 </button>
 </sc-for>
 </div>
@@ -143,7 +143,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 </div>
 <div style="margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(253,236,216,.18); display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 700; white-space: nowrap">Total estimé</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 700; white-space: nowrap">{{subtotal}}</span></div>
 <button type="button" class="btn" onClick="{{order}}" style="margin-top: 24px; width: 100%; min-height: 58px; border: 0; border-radius: 999px; background: #B8461A; color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 10px">{{orderLabel}}</button>
-<sc-if value="{{failed}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 12px 0 0; font-size: 13px; color: #FFD2BF; text-align: center">L'envoi n'a pas abouti. Réessayez, ou <a href="{{waOrder}}" target="_blank" rel="noopener" style="color: #FFF; text-decoration: underline">envoyez la commande sur WhatsApp</a>.</p></sc-if>
+<sc-if value="{{failed}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 12px 0 0; font-size: 13px; color: #FFD2BF; text-align: center">{{failMsg}} Réessayez, ou <a href="{{waOrder}}" target="_blank" rel="noopener" style="color: #FFF; text-decoration: underline">envoyez la commande sur WhatsApp</a>.</p></sc-if>
 <p style="margin: 14px 0 0; font-size: 12px; line-height: 1.6; color: rgba(253,236,216,.65); text-align: center">Vos coordonnées servent uniquement à traiter votre commande.</p>
 </aside>
 </section>
@@ -155,7 +155,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.f = { name: '', tel: '', mail: '', commune: 'Cocody', adr: '', note: '' };
-    this.state = { ship: 'home', pay: 'om', items: [], ready: false, done: false, tried: false, busy: false, failed: false, ref: '' };
+    this.state = { ship: 'home', pay: 'online', failMsg: '', items: [], ready: false, done: false, tried: false, busy: false, failed: false, ref: '' };
   }
   componentDidMount() {
     this.setState({ items: og.getCart(), ready: true });
@@ -177,20 +177,27 @@ class Component extends DCLogic {
       const on = s.ship === id;
       return { title, sub, checked: on ? 'true' : 'false', border: on ? '#B8461A' : '#E5D4C2', bg: on ? '#FFF7F0' : '#fff', dot: on ? '#B8461A' : 'transparent', pick: () => this.setState({ ship: id }) };
     });
+    const known0 = s.items.reduce((a, x) => a + (x.priceN || 0), 0);
+    const canOnline = s.items.length > 0 && s.items.every((x) => x.id && x.priceN);
     const payDefs = [
+      ...(canOnline ? [['online', 'Payer en ligne maintenant', 'PAY', '#1F5E46']] : []),
       ['om', 'Orange Money', 'OM', '#C2410C'],
       ['mtn', 'MTN MoMo', 'MTN', '#7A5A00'],
       ['moov', 'Moov Money', 'MV', '#1D4ED8'],
       ['wave', 'Wave', 'W', '#0369A1'],
       ['cash', 'Espèces à la livraison', '€', '#6B3626']
     ];
+    const payId = s.pay === 'online' && !canOnline ? 'om' : s.pay;
+    const online = payId === 'online';
     const pay = payDefs.map(([id, label, short, color]) => {
-      const on = s.pay === id;
-      return { label, short: id === 'cash' ? 'CFA' : short, color, checked: on ? 'true' : 'false', border: on ? '#B8461A' : '#E5D4C2', bg: on ? '#FFF7F0' : '#fff', pick: () => this.setState({ pay: id }) };
+      const on = payId === id;
+      return { label, sub: id === 'online' ? 'Orange Money, MTN, Moov, Wave ou carte bancaire — paiement sécurisé SasPay' : (id === 'cash' ? '' : 'Réglé après l’appel de la galerie'), short: id === 'cash' ? 'CFA' : short, color, checked: on ? 'true' : 'false', border: on ? '#B8461A' : '#E5D4C2', bg: on ? '#FFF7F0' : '#fff', pick: () => this.setState({ pay: id }) };
     });
     const known = s.items.reduce((a, x) => a + (x.priceN || 0), 0);
     const devis = s.items.filter((x) => !x.priceN).length;
     const bad = (k) => s.tried && !f[k].trim();
+    const mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.mail.trim());
+    const mailBad = s.tried && online && !mailOk;
     const rerender = () => { if (s.tried) this.setState({ v: (s.v || 0) + 1 }); };
     return {
       ship, pay,
@@ -202,19 +209,43 @@ class Component extends DCLogic {
       shipPrice: s.ship === 'home' ? 'Selon la commune' : 'Gratuit',
       onName: (e) => { f.name = e.target.value; rerender(); },
       onTel: (e) => { f.tel = e.target.value; rerender(); },
-      onMail: (e) => { f.mail = e.target.value; },
+      onMail: (e) => { f.mail = e.target.value; rerender(); },
+      mailLabel: online ? 'E-mail * (pour le reçu de paiement)' : 'E-mail (facultatif)', mailErr: mailBad, mailInv: mailBad ? 'true' : 'false',
+      payIntro: online ? 'Vous êtes redirigé vers la page sécurisée SasPay pour régler ' + og.fmt(known0) + '. Les frais de livraison, selon la commune, se règlent à la livraison.' : (canOnline ? 'Ou réglez plus tard : la galerie vous contacte pour confirmer la commande, puis vous payez par le moyen choisi.' : 'Une ou plusieurs œuvres sont « prix sur demande » : la galerie vous contacte pour confirmer le prix, puis vous réglez par le moyen choisi.'),
+      failMsg: s.failMsg || 'L\'envoi n\'a pas abouti.',
       onCommune: (e) => { f.commune = e.target.value; },
       onAdr: (e) => { f.adr = e.target.value; },
       onNote: (e) => { f.note = e.target.value; },
       nameErr: bad('name'), telErr: bad('tel'), nameInv: bad('name') ? 'true' : 'false', telInv: bad('tel') ? 'true' : 'false',
-      orderLabel: s.busy ? 'Envoi en cours…' : 'Envoyer ma commande',
+      orderLabel: s.busy ? (online ? 'Redirection vers le paiement…' : 'Envoi en cours…') : (online ? 'Payer ' + og.fmt(known0) + ' en ligne' : 'Envoyer ma commande'),
       failed: s.failed, waOrder: og.waLink(this.summary()),
       firstName: (f.name.trim().split(/\s+/)[0] || ''), ref: s.ref, waDone: og.waLink(this.summary(s.ref)),
       order: () => {
         if (s.busy) return;
-        if (!f.name.trim() || !f.tel.trim()) { this.setState({ tried: true }); return; }
+        if (!f.name.trim() || !f.tel.trim() || (online && !mailOk)) { this.setState({ tried: true }); return; }
+        if (online) {
+          this.setState({ busy: true, failed: false, failMsg: '' });
+          const msgs = {
+            prix_sur_demande: 'Une œuvre de votre panier n\'a pas encore de prix en ligne.',
+            oeuvre_vendue: 'Une œuvre de votre panier vient d\'être vendue.',
+            coordonnees_invalides: 'Vérifiez votre nom, votre téléphone et votre e-mail.',
+            paiement_non_configure: 'Le paiement en ligne n\'est pas encore activé.'
+          };
+          fetch('/api/paiement', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              client_nom: f.name.trim(), client_tel: f.tel.trim(), client_email: f.mail.trim(),
+              livraison: s.ship, commune: s.ship === 'home' ? f.commune : null, adresse: s.ship === 'home' ? f.adr.trim() : null,
+              note: f.note.trim(), articles: s.items.map((x) => ({ id: x.id, detail: x.detail || '', img: x.img }))
+            })
+          }).then((r) => r.json().catch(() => ({}))).then((j) => {
+            if (j && j.ok && j.checkout_url) { window.location.assign(j.checkout_url); return; }
+            this.setState({ busy: false, failed: true, failMsg: (j && msgs[j.error]) || 'Le paiement en ligne n\'a pas pu démarrer.' });
+          }).catch(() => this.setState({ busy: false, failed: true, failMsg: 'Connexion impossible.' }));
+          return;
+        }
         const ref = og.newRef();
-        const payLabel = (payDefs.find((d) => d[0] === s.pay) || [])[1];
+        const payLabel = (payDefs.find((d) => d[0] === payId) || [])[1];
         this.setState({ busy: true, failed: false });
         og.sendCommande({
           ref, client_nom: f.name.trim(), client_tel: f.tel.trim(), client_email: f.mail.trim() || null,
@@ -223,7 +254,7 @@ class Component extends DCLogic {
           articles: s.items.map((x) => ({ id: x.id || null, nom: x.name, detail: x.detail || '', prix: x.priceN || null, img: x.img }))
         }).then((r) => {
           if (r.ok) { this.setState({ busy: false, done: true, ref }); og.setCart([]); window.scrollTo(0, 0); }
-          else this.setState({ busy: false, failed: true });
+          else this.setState({ busy: false, failed: true, failMsg: '' });
         });
       }
     };
