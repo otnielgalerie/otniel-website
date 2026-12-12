@@ -192,7 +192,7 @@ class Component extends DCLogic {
     const online = payId === 'online';
     const pay = payDefs.map(([id, label, short, color]) => {
       const on = payId === id;
-      return { label, sub: id === 'online' ? 'Orange Money, MTN, Moov, Wave ou carte bancaire — paiement sécurisé SasPay' : (id === 'cash' ? '' : 'Réglé après l’appel de la galerie'), short: id === 'cash' ? 'CFA' : short, color, checked: on ? 'true' : 'false', border: on ? '#B8461A' : '#E5D4C2', bg: on ? '#FFF7F0' : '#fff', pick: () => this.setState({ pay: id }) };
+      return { label, sub: id === 'online' ? 'Orange Money, MTN, Moov, Wave ou Djamo — paiement sécurisé SasPay' : (id === 'cash' ? '' : 'Réglé après l’appel de la galerie'), short: id === 'cash' ? 'CFA' : short, color, checked: on ? 'true' : 'false', border: on ? '#B8461A' : '#E5D4C2', bg: on ? '#FFF7F0' : '#fff', pick: () => this.setState({ pay: id }) };
     });
     const known = s.items.reduce((a, x) => a + (x.priceN || 0), 0);
     const devis = s.items.filter((x) => !x.priceN).length;
