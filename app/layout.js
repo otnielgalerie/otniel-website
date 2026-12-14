@@ -1,4 +1,5 @@
 import './mobile.css';
+import Tracker from './Tracker';
 import { SITE_URL, SITE_NAME, OG_IMAGE, ORG_JSONLD } from '../lib/site';
 
 const DESC = "Galerie d'art africain contemporain à Abidjan : statues-lampes, masques muraux, lampes en wax et mobilier faits main par Sadia Guy Otniel. Boutique en ligne, livraison en Côte d'Ivoire.";
@@ -37,7 +38,7 @@ export default function RootLayout({ children }) {
         <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }} />
       </head>
-      <body style={{ margin: 0 }}>{children}</body>
+      <body style={{ margin: 0 }}>{children}<Tracker /></body>
     </html>
   );
 }

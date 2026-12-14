@@ -93,7 +93,7 @@ class Component extends DCLogic {
               note: f.note.trim(), articles: s.items.map((x) => ({ id: x.id, detail: x.detail || '', img: x.img }))
             })
           }).then((r) => r.json().catch(() => ({}))).then((j) => {
-            if (j && j.ok && j.checkout_url) { window.location.assign(j.checkout_url); return; }
+            if (j && j.ok && j.checkout_url) { og.track('commande'); window.location.assign(j.checkout_url); return; }
             this.setState({ busy: false, failed: true, failMsg: ((j && msgs[j.error]) || 'Le paiement en ligne n\'a pas pu démarrer.') + (j && j.detail ? ' [' + j.detail + ']' : '') });
           }).catch(() => this.setState({ busy: false, failed: true, failMsg: 'Connexion impossible.' }));
           return;
@@ -107,7 +107,7 @@ class Component extends DCLogic {
           livraison: s.ship, paiement: payLabel, note: f.note.trim() || null, total_connu: known,
           articles: s.items.map((x) => ({ id: x.id || null, nom: x.name, detail: x.detail || '', prix: x.priceN || null, img: x.img }))
         }).then((r) => {
-          if (r.ok) { this.setState({ busy: false, done: true, ref }); og.setCart([]); window.scrollTo(0, 0); }
+          if (r.ok) { og.track('commande'); this.setState({ busy: false, done: true, ref }); og.setCart([]); window.scrollTo(0, 0); }
           else this.setState({ busy: false, failed: true, failMsg: '' });
         });
       }

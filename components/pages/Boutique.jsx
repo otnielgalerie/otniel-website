@@ -127,12 +127,13 @@ class Component extends DCLogic {
       hasSw: p.variants.length > 1, vlabel: v.label,
       sw: p.variants.map((w, j) => ({ label: w.label, color: w.color, pressed: j === i ? 'true' : 'false', ring: j === i ? '#6B3626' : 'transparent', pick: () => this.pickV(p, j) })),
       open: () => this.open(p.id),
-      buy: () => this.open(p.id)
+      buy: () => { og.track('acheter', { o: String(p.id) }); this.open(p.id); }
     };
   }
   /* ---- Ouverture : FLIP de la vignette vers la vue d'immersion ---- */
   open(pid, mode) {
     if (this.state.open !== null) return;
+    og.track('oeuvre', { o: String(pid) });
     clearTimeout(this.ct);
     const src = this.root ? this.root.querySelector('[data-pid="' + pid + '"] .imgbox') : null;
     this.srcRect = src ? src.getBoundingClientRect() : null;
@@ -244,7 +245,7 @@ class Component extends DCLogic {
     });
     const modes = [['oeuvre', 'L’œuvre'], ['interieur', 'Dans un intérieur'], ['acquerir', 'Acheter']];
     const mi = modes.findIndex((m) => m[0] === mode);
-    const tabs = modes.map(([id, label]) => { const buy = id === 'acquerir', on = id === mode; return { label: buy ? label + ' →' : label, sel: on ? 'true' : 'false', fg: on || buy ? '#FBF5EE' : '#6B3626', bg: buy && !on ? '#B8461A' : 'transparent', cls: buy && !on ? 'buytab' : '', fw: buy ? '800' : '700', pick: () => { this.lensHide(); this.setState({ mode: id }); } }; });
+    const tabs = modes.map(([id, label]) => { const buy = id === 'acquerir', on = id === mode; return { label: buy ? label + ' →' : label, sel: on ? 'true' : 'false', fg: on || buy ? '#FBF5EE' : '#6B3626', bg: buy && !on ? '#B8461A' : 'transparent', cls: buy && !on ? 'buytab' : '', fw: buy ? '800' : '700', pick: () => { this.lensHide(); if (buy && !on) og.track('acheter', { o: String(this.state.open) }); this.setState({ mode: id }); } }; });
     const pane = (on) => ({ o: on ? 1 : 0, y: on ? '0px' : '8px', pe: on ? 'auto' : 'none', h: on ? 'false' : 'true' });
     const P1 = pane(mode === 'oeuvre'), P2 = pane(mode === 'interieur'), P3 = pane(mode === 'acquerir');
     const wl = [['creme', 'Crème', '#F1E6D9'], ['terra', 'Terracotta', '#C26E4A'], ['argile', 'Argile', '#B49A80']];

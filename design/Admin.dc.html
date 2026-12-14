@@ -40,6 +40,12 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.6}
 @keyframes fade{from{opacity:0}}
 .toast{animation:toast 360ms cubic-bezier(.23,1,.32,1) both}
 @keyframes toast{from{opacity:0;transform:translateY(12px)}}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #E5D4C2;font-size:13px;font-weight:800;transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease}
+.sbar{height:10px;border-radius:999px;background:#F3E7DA;overflow:hidden}.sbar span{display:block;height:100%;border-radius:999px;background:#B8461A;transform-origin:left;animation:grow 600ms cubic-bezier(.23,1,.32,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.dcol{flex:1;min-width:4px;display:flex;flex-direction:column;justify-content:flex-end;height:100%}.dcol span{display:block;border-radius:6px 6px 2px 2px;background:#E8955F;transition:background-color 140ms ease}.dcol:hover span{background:#B8461A}
+.live{width:9px;height:9px;border-radius:50%;background:#1E9E5A;box-shadow:0 0 0 0 rgba(30,158,90,.5);animation:live 2s ease-out infinite}@keyframes live{70%{box-shadow:0 0 0 8px rgba(30,158,90,0)}100%{box-shadow:0 0 0 0 rgba(30,158,90,0)}}
+@media (prefers-reduced-motion: reduce){.sbar span,.live{animation:none}}
 .pane{animation:pane 380ms cubic-bezier(.23,1,.32,1) both}
 @keyframes pane{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion: reduce){.drw,.fade,.toast,.pane{animation:none}.sw span,.press,.nav{transition:none}}
@@ -82,6 +88,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.6}
 </div>
 <nav aria-label="Menu administrateur" style="display: flex; flex-direction: column; gap: 4px">
 <button type="button" class="nav" onClick="{{goDash}}" aria-current="{{curDash}}" style="background: {{bgDash}}; color: {{fgDash}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Tableau de bord</button>
+<button type="button" class="nav" onClick="{{goStats}}" aria-current="{{curStats}}" style="background: {{bgStats}}; color: {{fgStats}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Statistiques</button>
 <button type="button" class="nav" onClick="{{goProd}}" aria-current="{{curProd}}" style="background: {{bgProd}}; color: {{fgProd}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Œuvres &amp; boutique<span class="badge">{{prodCount}}</span></button>
 <button type="button" class="nav" onClick="{{goOrd}}" aria-current="{{curOrd}}" style="background: {{bgOrd}}; color: {{fgOrd}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Commandes<span class="badge">{{ordPending}}</span></button>
 <button type="button" class="nav" onClick="{{goMsg}}" aria-current="{{curMsg}}" style="background: {{bgMsg}}; color: {{fgMsg}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Messages &amp; RDV<span class="badge">{{msgUnread}}</span></button>
@@ -164,6 +171,101 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.6}
 </div>
 </div>
 </div>
+</div>
+</sc-if>
+
+<sc-if value="{{isStats}}" hint-placeholder-val="{{ false }}">
+<div class="pane" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div role="group" aria-label="Période" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{stPeriods}}" as="p" hint-placeholder-count="4"><button type="button" class="chip press" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="background: {{p.bg}}; color: {{p.fg}}; border-color: {{p.bd}}">{{p.label}}</button></sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: #6B3626"><span class="live" aria-hidden="true"></span><strong>{{stLive}}</strong> en ligne maintenant</div>
+</div>
+
+<sc-if value="{{stLoading}}" hint-placeholder-val="{{ false }}"><div class="card" style="padding: 28px; color: #8A5A44">Chargement des statistiques…</div></sc-if>
+<sc-if value="{{stError}}" hint-placeholder-val="{{ false }}"><div class="card" style="padding: 28px; color: #C2412D">{{stErrMsg}}</div></sc-if>
+
+<sc-if value="{{stReady}}" hint-placeholder-val="{{ true }}">
+<div class="m-g2" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{stKpis}}" as="k" hint-placeholder-count="4">
+<div class="card" style="padding: 22px"><div style="font-size: 13px; font-weight: 700; color: #8A5A44">{{k.label}}</div><div style="margin-top: 10px; font-family: 'Cormorant Garamond', serif; font-size: 40px; line-height: 1">{{k.value}}</div><div style="margin-top: 8px; font-size: 12px; font-weight: 700; color: {{k.trendColor}}">{{k.trend}}</div></div>
+</sc-for>
+</div>
+
+<sc-if value="{{stEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding: 18px 22px; border-radius: 18px; background: #FFF1E6; border: 1px solid #F4C9A8; color: #6B3626"><strong>Pas encore de visites sur cette période.</strong> La mesure a démarré avec la mise en ligne de cet onglet : les chiffres se rempliront au fil des visites. Vos propres visites, depuis ce navigateur connecté à l’admin, ne sont pas comptées.</div></sc-if>
+
+<div class="card" style="padding: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-size: 17px">Fréquentation</h2><span style="font-size: 12px; color: #8A5A44">Visiteurs par jour · pic : {{stPeak}}</span></div>
+<div style="margin-top: 22px; height: 180px; display: flex; align-items: stretch; gap: {{stGap}}; border-bottom: 1px solid #EADBC8">
+<sc-for list="{{stDays}}" as="d" hint-placeholder-count="30"><div class="dcol" title="{{d.tip}}"><span style="height: {{d.h}}"></span></div></sc-for>
+</div>
+<div style="margin-top: 8px; display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #8A5A44"><span>{{stFrom}}</span><span>{{stTo}}</span></div>
+</div>
+
+<div class="m-g1" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+<div class="card" style="padding: 24px">
+<h2 style="margin: 0; font-size: 17px">Canaux d’arrivée</h2>
+<p style="margin: 6px 0 0; font-size: 12px; color: #8A5A44">D’où viennent les visiteurs</p>
+<div style="margin-top: 18px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{stCanaux}}" as="r" hint-placeholder-count="5"><div><div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px"><strong>{{r.label}}</strong><span style="color: #8A5A44">{{r.n}} · {{r.pct}}</span></div><div class="sbar" style="margin-top: 6px"><span style="width: {{r.w}}"></span></div></div></sc-for>
+<sc-if value="{{stNoCanaux}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #8A5A44">Aucune donnée pour l’instant.</span></sc-if>
+</div>
+</div>
+<div class="card" style="padding: 24px">
+<h2 style="margin: 0; font-size: 17px">Pays</h2>
+<p style="margin: 6px 0 0; font-size: 12px; color: #8A5A44">Pays de connexion des visiteurs</p>
+<div style="margin-top: 18px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{stPays}}" as="r" hint-placeholder-count="5"><div><div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px"><span style="display: flex; align-items: center; gap: 8px"><span class="pill" style="background: #F3E7DA; color: #6B3626; padding: 2px 7px; font-size: 11px">{{r.code}}</span><strong>{{r.label}}</strong></span><span style="color: #8A5A44">{{r.n}} · {{r.pct}}</span></div><div class="sbar" style="margin-top: 6px"><span style="width: {{r.w}}; background: #6B3626"></span></div></div></sc-for>
+<sc-if value="{{stNoPays}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #8A5A44">Aucune donnée pour l’instant.</span></sc-if>
+</div>
+</div>
+</div>
+
+<div class="m-g1" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+<div class="card" style="padding: 24px">
+<h2 style="margin: 0; font-size: 17px">Appareils</h2>
+<div style="margin-top: 18px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{stApp}}" as="r" hint-placeholder-count="3"><div><div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px"><strong>{{r.label}}</strong><span style="color: #8A5A44">{{r.n}} · {{r.pct}}</span></div><div class="sbar" style="margin-top: 6px"><span style="width: {{r.w}}; background: #E8955F"></span></div></div></sc-for>
+<sc-if value="{{stNoApp}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #8A5A44">Aucune donnée pour l’instant.</span></sc-if>
+</div>
+</div>
+<div class="card" style="padding: 24px">
+<h2 style="margin: 0; font-size: 17px">Villes</h2>
+<div style="margin-top: 14px; display: flex; flex-direction: column">
+<sc-for list="{{stVilles}}" as="r" hint-placeholder-count="5"><div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F3E9DE; font-size: 14px"><span><strong>{{r.label}}</strong> <span style="color: #8A5A44">· {{r.pays}}</span></span><span style="font-weight: 700">{{r.n}}</span></div></sc-for>
+<sc-if value="{{stNoVilles}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #8A5A44">Aucune donnée pour l’instant.</span></sc-if>
+</div>
+</div>
+</div>
+
+<div class="card" style="padding: 24px">
+<h2 style="margin: 0; font-size: 17px">Parcours d’achat</h2>
+<p style="margin: 6px 0 0; font-size: 12px; color: #8A5A44">Combien de visiteurs passent chaque étape, du site jusqu’au paiement</p>
+<div style="margin-top: 20px; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{stFunnel}}" as="f" hint-placeholder-count="7"><div style="display: grid; grid-template-columns: minmax(140px, 220px) 1fr 90px; align-items: center; gap: 14px"><span style="font-size: 14px; font-weight: 700">{{f.label}}</span><div style="height: 30px; border-radius: 8px; background: #FBF5EE; overflow: hidden"><span style="display: flex; align-items: center; height: 100%; width: {{f.w}}; min-width: 34px; padding: 0 10px; border-radius: 8px; background: {{f.color}}; color: #fff; font-size: 13px; font-weight: 800">{{f.n}}</span></div><span style="text-align: right; font-size: 13px; color: #8A5A44">{{f.pct}}</span></div></sc-for>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: #6B3626">Taux de conversion : <strong>{{stConv}}</strong> des visiteurs passent une commande.</p>
+</div>
+
+<div class="m-g1" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px">
+<div class="card" style="padding: 8px 0 0; overflow-x: auto">
+<h2 style="margin: 0; padding: 16px 24px 8px; font-size: 17px">Pages les plus vues</h2>
+<table class="tbl"><thead><tr><th>Page</th><th>Vues</th><th>Visiteurs</th></tr></thead><tbody>
+<sc-for list="{{stPages}}" as="r" hint-placeholder-count="5"><tr class="row"><td><strong>{{r.label}}</strong><span style="display: block; font-size: 12px; color: #8A5A44">{{r.path}}</span></td><td>{{r.n}}</td><td>{{r.u}}</td></tr></sc-for>
+</tbody></table>
+<sc-if value="{{stNoPages}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 4px 24px 20px; font-size: 14px; color: #8A5A44">Aucune donnée pour l’instant.</p></sc-if>
+</div>
+<div class="card" style="padding: 8px 0 0; overflow-x: auto">
+<h2 style="margin: 0; padding: 16px 24px 8px; font-size: 17px">Œuvres les plus regardées</h2>
+<table class="tbl"><thead><tr><th>Œuvre</th><th>Consultations</th><th>Ajouts panier</th></tr></thead><tbody>
+<sc-for list="{{stOeuvres}}" as="r" hint-placeholder-count="5"><tr class="row"><td><span style="display: flex; align-items: center; gap: 12px"><img src="{{r.img}}" alt="" width="40" height="40" style="width: 40px; height: 40px; border-radius: 10px; object-fit: cover; background: #F3E7DA"><strong>{{r.label}}</strong></span></td><td>{{r.n}}</td><td>{{r.a}}</td></tr></sc-for>
+</tbody></table>
+<sc-if value="{{stNoOeuvres}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 4px 24px 20px; font-size: 14px; color: #8A5A44">Aucune donnée pour l’instant.</p></sc-if>
+</div>
+</div>
+<p style="margin: 0; font-size: 12px; color: #8A5A44">Mesure anonyme : aucune adresse IP ni donnée personnelle n’est conservée. Un « visiteur » correspond à une visite (un onglet ouvert sur le site).</p>
+</sc-if>
 </div>
 </sc-if>
 
@@ -424,7 +526,7 @@ class Component extends DCLogic {
       prods: [], orders: [], msgs: [], rdv: [], news: [], wait: [],
       nd: { title: '', date: '', text: '', file: null, preview: '' }, ndErr: false,
       rf: { nom: '', tel: '', date: '', heure: '', motif: '' },
-      toast: ''
+      toast: '', st: null, stDays: 30, stLoading: false, stErr: ''
     };
   }
   db() { return adminDb(); }
@@ -444,6 +546,7 @@ class Component extends DCLogic {
     if (this.state.mode === 'reset') return;
     if (!session) { this.setState({ auth: 'out' }); return; }
     this.setState({ auth: 'in', user: session.user });
+    try { window.localStorage.setItem('og_admin', '1'); } catch (e) {}
     this.loadAll();
   }
   flash(t) { this.setState({ toast: t }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2800); }
@@ -464,6 +567,13 @@ class Component extends DCLogic {
       this.flash(/permission|policy|denied|row-level/i.test(msg) ? 'Ce compte n’est pas autorisé comme administrateur.' : 'Erreur de chargement : ' + msg);
     }
     this.setState({ prods: o.data || [], orders: cm.data || [], msgs: m.data || [], rdv: r.data || [], news: a.data || [], wait: w.data || [] });
+  }
+  async loadStats(days) {
+    const n = days || this.state.stDays;
+    this.setState({ stLoading: !this.state.st, stErr: '', stDays: n });
+    const { data, error } = await this.db().rpc('stats_visites', { p_jours: n });
+    if (error) { this.setState({ stLoading: false, stErr: /acces refuse|permission/i.test(error.message || '') ? 'Ce compte n’est pas autorisé à voir les statistiques.' : 'Impossible de charger les statistiques : ' + (error.message || '') }); return; }
+    this.setState({ st: data, stLoading: false });
   }
   async update(table, id, patch, key) {
     const { error } = await this.db().from(table).update(patch).eq(key || 'id', id);
@@ -507,15 +617,15 @@ class Component extends DCLogic {
         const { data } = await this.db().auth.getSession(); this.onSession(data.session);
       },
       logout: async () => { await this.db().auth.signOut(); this.setState({ auth: 'out', mode: 'login' }); },
-      refresh: () => { this.loadAll(); this.flash('Données actualisées'); },
+      refresh: () => { this.loadAll(); if (this.state.tab === 'stats') this.loadStats(); this.flash('Données actualisées'); },
       userEmail: (s.user && s.user.email) || ''
     });
 
     /* ---------- Navigation ---------- */
-    const tabs = { dash: ['Bienvenue', 'Tableau de bord'], prod: ['Catalogue', 'Œuvres & boutique'], ord: ['Ventes', 'Commandes'], msg: ['Relation client', 'Messages & rendez-vous'], news: ['Contenu', 'Actualités'], photo: ['Studio', 'Photographie'], cli: ['Relation client', 'Clients'], set: ['Site', 'Paramètres'] };
+    const tabs = { dash: ['Bienvenue', 'Tableau de bord'], stats: ['Audience', 'Statistiques du site'], prod: ['Catalogue', 'Œuvres & boutique'], ord: ['Ventes', 'Commandes'], msg: ['Relation client', 'Messages & rendez-vous'], news: ['Contenu', 'Actualités'], photo: ['Studio', 'Photographie'], cli: ['Relation client', 'Clients'], set: ['Site', 'Paramètres'] };
     v.kicker = tabs[s.tab][0]; v.title = tabs[s.tab][1];
-    const keys = { Dash: 'dash', Prod: 'prod', Ord: 'ord', Msg: 'msg', News: 'news', Photo: 'photo', Cli: 'cli', Set: 'set' };
-    Object.keys(keys).forEach((k) => { const on = s.tab === keys[k]; v['go' + k] = () => this.setState({ tab: keys[k] }); v['is' + k] = on; v['cur' + k] = on ? 'page' : 'false'; v['bg' + k] = on ? '#FBF5EE' : 'transparent'; v['fg' + k] = on ? '#2E150D' : 'rgba(251,245,238,.78)'; });
+    const keys = { Dash: 'dash', Stats: 'stats', Prod: 'prod', Ord: 'ord', Msg: 'msg', News: 'news', Photo: 'photo', Cli: 'cli', Set: 'set' };
+    Object.keys(keys).forEach((k) => { const on = s.tab === keys[k]; v['go' + k] = () => { this.setState({ tab: keys[k] }); if (keys[k] === 'stats') this.loadStats(); }; v['is' + k] = on; v['cur' + k] = on ? 'page' : 'false'; v['bg' + k] = on ? '#FBF5EE' : 'transparent'; v['fg' + k] = on ? '#2E150D' : 'rgba(251,245,238,.78)'; });
 
     /* ---------- Données ---------- */
     const STL = { nouvelle: ['Nouvelle', '#FFF1E0', '#9A4A06'], payee: ['Payée', '#E7F0FF', '#1D4ED8'], prep: ['En préparation', '#F3E7DA', '#6B3626'], livree: ['Livrée', '#E3F3E8', '#1E6B3A'], annulee: ['Annulée', '#F3ECEC', '#7A3B3B'] };
@@ -706,6 +816,46 @@ class Component extends DCLogic {
     v.clients = Object.keys(byClient).map((k) => { const c = byClient[k]; return Object.assign({}, c, { ini: String(c.name).split(/[\s’'-]+/).filter(Boolean).map((x) => x[0]).slice(0, 2).join('').toUpperCase(), wa: wa(c.tel) }); });
 
     v.hasToast = !!s.toast; v.toast = s.toast;
+
+    /* ---------- Statistiques ---------- */
+    {
+      const st = s.st || {}, nf = (x) => String(x || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      v.stPeriods = [[7, '7 jours'], [30, '30 jours'], [90, '3 mois'], [365, '12 mois']].map(([d, label]) => { const on = s.stDays === d; return { label, on: on ? 'true' : 'false', bg: on ? '#6B3626' : '#fff', fg: on ? '#FBF5EE' : '#6B3626', bd: on ? '#6B3626' : '#E5D4C2', pick: () => this.loadStats(d) }; });
+      v.stLoading = s.stLoading; v.stError = !!s.stErr; v.stErrMsg = s.stErr; v.stReady = !!s.st && !s.stErr;
+      v.stLive = nf(st.en_ligne);
+      const trend = (a, b) => { if (!b) return a ? ['Nouveau sur la période', '#1E6B3A'] : ['—', '#8A5A44']; const p = Math.round(100 * (a - b) / b); return [(p >= 0 ? '+' : '') + p + ' % vs période précédente', p >= 0 ? '#1E6B3A' : '#C2412D']; };
+      const t1 = trend(st.visiteurs || 0, st.visiteurs_prec || 0), t2 = trend(st.pages_vues || 0, st.pages_vues_prec || 0);
+      const dm = Math.round(st.duree_moy || 0);
+      v.stKpis = [
+        { label: 'Visiteurs', value: nf(st.visiteurs), trend: t1[0], trendColor: t1[1] },
+        { label: 'Pages vues', value: nf(st.pages_vues), trend: t2[0], trendColor: t2[1] },
+        { label: 'Durée moyenne d’une visite', value: Math.floor(dm / 60) + ' min ' + String(dm % 60).padStart(2, '0'), trend: (st.pages_par_visite || 0) + ' pages par visite', trendColor: '#8A5A44' },
+        { label: 'Taux de rebond', value: (st.rebond || 0) + ' %', trend: 'Visiteurs partis après une seule page', trendColor: '#8A5A44' }
+      ];
+      v.stEmpty = !!s.st && !st.visiteurs;
+      const days = st.jours_serie || [], peak = days.reduce((m, d) => Math.max(m, d.visiteurs), 0);
+      const dlab = (j, o) => new Date(j + 'T12:00:00').toLocaleDateString('fr-FR', o || { day: 'numeric', month: 'short' });
+      v.stDays = days.map((d) => ({ h: peak ? Math.max(2, Math.round(100 * d.visiteurs / peak)) + '%' : '2%', tip: dlab(d.jour, { weekday: 'short', day: 'numeric', month: 'short' }) + ' : ' + d.visiteurs + ' visiteur(s), ' + d.pages + ' page(s)' }));
+      v.stGap = days.length > 120 ? '1px' : (days.length > 40 ? '2px' : '6px');
+      v.stPeak = peak + ' visiteur(s)';
+      v.stFrom = days.length ? dlab(days[0].jour) : ''; v.stTo = days.length ? dlab(days[days.length - 1].jour) : '';
+      const tot = st.visiteurs || 0;
+      const bars = (list, lab) => { const max = (list || []).reduce((m, r) => Math.max(m, r.n), 0); return (list || []).map((r) => Object.assign({ n: nf(r.n), pct: tot ? Math.round(100 * r.n / tot) + ' %' : '0 %', w: max ? Math.round(100 * r.n / max) + '%' : '0%' }, lab(r))); };
+      let regions = null; try { regions = new Intl.DisplayNames(['fr'], { type: 'region' }); } catch (e) {}
+      const pays = (c) => { if (!c || c === '??') return 'Inconnu'; try { return regions ? regions.of(c) : c; } catch (e) { return c; } };
+      v.stCanaux = bars(st.canaux, (r) => ({ label: r.nom })); v.stNoCanaux = !v.stCanaux.length;
+      v.stPays = bars(st.pays, (r) => ({ code: r.code === '??' ? '—' : r.code, label: pays(r.code) })); v.stNoPays = !v.stPays.length;
+      v.stApp = bars(st.appareils, (r) => ({ label: r.nom })); v.stNoApp = !v.stApp.length;
+      v.stVilles = (st.villes || []).map((r) => ({ label: r.nom, pays: pays(r.pays), n: nf(r.n) })); v.stNoVilles = !v.stVilles.length;
+      const PAGES = { '/': 'Accueil', '/boutique': 'Boutique', '/artiste': 'L’artiste', '/actualites': 'Actualités', '/photographie': 'Photographie', '/contact': 'Contact', '/panier': 'Panier & paiement', '/panier/retour': 'Retour de paiement' };
+      v.stPages = (st.top_pages || []).map((r) => ({ label: PAGES[r.page] || r.page, path: r.page, n: nf(r.n), u: nf(r.u) })); v.stNoPages = !v.stPages.length;
+      const byId = {}; s.prods.forEach((p) => { byId[p.id] = p; });
+      v.stOeuvres = (st.top_oeuvres || []).map((r) => { const p = byId[r.id] || {}; return { label: p.nom || r.id, img: p.image_url || p.image || '', n: nf(r.n), a: nf(r.ajouts) }; }); v.stNoOeuvres = !v.stOeuvres.length;
+      const f = st.entonnoir || {}, top = f.visite || 0;
+      const steps = [['visite', 'Visite du site'], ['oeuvre', 'Œuvre consultée'], ['acheter', 'Clic sur « Acheter »'], ['ajout', 'Ajout au panier'], ['panier', 'Page panier'], ['commande', 'Commande envoyée'], ['paye', 'Paiement en ligne réussi']];
+      v.stFunnel = steps.map(([k, label], i) => { const n = f[k] || 0; return { label, n: nf(n), w: top ? Math.max(0, Math.round(100 * n / top)) + '%' : '0%', pct: top ? Math.round(100 * n / top) + ' %' : '—', color: i === steps.length - 1 ? '#1E6B3A' : (i >= 5 ? '#6B3626' : '#B8461A') }; });
+      v.stConv = top ? (Math.round(1000 * (f.commande || 0) / top) / 10) + ' %' : '—';
+    }
     return v;
   }
 }

@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { setCart, fmt, waLink } from '../../../lib/og';
+import { setCart, fmt, waLink, track } from '../../../lib/og';
 
 const C = { bg: '#FBF5EE', brown: '#6B3626', rust: '#B8461A', ink: '#3B2328', soft: '#6B4A4F', green: '#1F5E46' };
 const serif = "'Cormorant Garamond', serif";
@@ -37,7 +37,7 @@ export default function Retour() {
           if (stop) return;
           if (!j || !j.ok) { setEtat('erreur'); return; }
           setInfo(j);
-          if (j.paiement_statut === 'payee') { setEtat('payee'); setCart([]); return; }
+          if (j.paiement_statut === 'payee') { setEtat('payee'); setCart([]); track('paye'); return; }
           if (j.paiement_statut === 'echouee' || j.paiement_statut === 'annulee') { setEtat('echec'); return; }
           setEtat('attente');
           if (n < 10) setTimeout(check, 4000);

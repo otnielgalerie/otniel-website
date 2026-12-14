@@ -222,3 +222,76 @@ grant all on all sequences in schema public to service_role;
 grant execute on all functions in schema public to service_role;
 alter default privileges in schema public grant all on tables to service_role;
 alter default privileges in schema public grant all on sequences to service_role;
+-- Statistiques de visite (anonymes) — Otniel Galerie
+create table if not exists public.visites (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  sid text not null,
+  evt text not null default 'page',
+  page text,
+  oeuvre_id text,
+  canal text,
+  pays text,
+  ville text,
+  appareil text,
+  duree integer
+);
+create index if not exists visites_created_at_idx on public.visites (created_at);
+create index if not exists visites_sid_idx on public.visites (sid);
+alter table public.visites enable row level security;
+drop policy if exists visites_admin_select on public.visites;
+create policy visites_admin_select on public.visites for select to authenticated using (public.is_admin());
+drop policy if exists visites_admin_delete on public.visites;
+create policy visites_admin_delete on public.visites for delete to authenticated using (public.is_admin());
+grant select, delete on public.visites to authenticated;
+grant all on public.visites to service_role;
+
+create or replace function public.stats_visites(p_jours integer default 30)
+returns json language plpgsql security definer set search_path = public as $$
+declare
+  d0 timestamptz := now() - make_interval(days => greatest(1, least(p_jours, 366)));
+  d1 timestamptz := now() - make_interval(days => 2 * greatest(1, least(p_jours, 366)));
+  res json;
+begin
+  if not public.is_admin() then raise exception 'acces refuse'; end if;
+  with v as (select * from visites where created_at >= d0),
+  vp as (select * from visites where created_at >= d1 and created_at < d0),
+  sess as (select sid, min(canal) canal, min(pays) pays, min(ville) ville, min(appareil) appareil,
+                  count(*) filter (where evt = 'page') pages, coalesce(sum(duree) filter (where evt = 'duree'), 0) duree
+           from v group by sid having count(*) filter (where evt = 'page') > 0)
+  select json_build_object(
+    'jours', p_jours,
+    'visiteurs', (select count(*) from sess),
+    'pages_vues', (select count(*) from v where evt = 'page'),
+    'duree_moy', (select coalesce(round(avg(least(duree, 3600))), 0) from sess),
+    'pages_par_visite', (select coalesce(round(avg(pages)::numeric, 1), 0) from sess),
+    'rebond', (select coalesce(round(100.0 * count(*) filter (where pages = 1) / nullif(count(*), 0)), 0) from sess),
+    'visiteurs_prec', (select count(distinct sid) from vp where evt = 'page'),
+    'pages_vues_prec', (select count(*) from vp where evt = 'page'),
+    'en_ligne', (select count(distinct sid) from visites where created_at >= now() - interval '5 minutes'),
+    'jours_serie', (select coalesce(json_agg(x order by x.jour), '[]') from (
+        select to_char(g::date, 'YYYY-MM-DD') jour,
+               (select count(distinct sid) from v where evt = 'page' and created_at::date = g::date) visiteurs,
+               (select count(*) from v where evt = 'page' and created_at::date = g::date) pages
+        from generate_series(d0::date, now()::date, interval '1 day') g) x),
+    'canaux', (select coalesce(json_agg(x order by x.n desc), '[]') from (select coalesce(canal, 'Direct') nom, count(*) n from sess group by 1) x),
+    'pays', (select coalesce(json_agg(x order by x.n desc), '[]') from (select coalesce(pays, '??') code, count(*) n from sess group by 1 order by 2 desc limit 12) x),
+    'villes', (select coalesce(json_agg(x order by x.n desc), '[]') from (select ville nom, min(pays) pays, count(*) n from sess where ville is not null group by 1 order by 3 desc limit 8) x),
+    'appareils', (select coalesce(json_agg(x order by x.n desc), '[]') from (select coalesce(appareil, 'Autre') nom, count(*) n from sess group by 1) x),
+    'top_pages', (select coalesce(json_agg(x order by x.n desc), '[]') from (select page, count(*) n, count(distinct sid) u from v where evt = 'page' group by 1 order by 2 desc limit 10) x),
+    'top_oeuvres', (select coalesce(json_agg(x order by x.n desc), '[]') from (
+        select oeuvre_id id, count(*) filter (where evt = 'oeuvre') n, count(*) filter (where evt = 'ajout') ajouts
+        from v where oeuvre_id is not null and evt in ('oeuvre', 'ajout') group by 1 order by 2 desc, 3 desc limit 10) x),
+    'entonnoir', json_build_object(
+        'visite', (select count(*) from sess),
+        'oeuvre', (select count(distinct sid) from v where evt = 'oeuvre'),
+        'acheter', (select count(distinct sid) from v where evt = 'acheter'),
+        'ajout', (select count(distinct sid) from v where evt = 'ajout'),
+        'panier', (select count(distinct sid) from v where evt = 'page' and page = '/panier'),
+        'commande', (select count(distinct sid) from v where evt = 'commande'),
+        'paye', (select count(distinct sid) from v where evt = 'paye'))
+  ) into res;
+  return res;
+end $$;
+revoke all on function public.stats_visites(integer) from public, anon;
+grant execute on function public.stats_visites(integer) to authenticated;
