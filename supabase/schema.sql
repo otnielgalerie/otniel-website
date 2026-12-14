@@ -295,3 +295,8 @@ begin
 end $$;
 revoke all on function public.stats_visites(integer) from public, anon;
 grant execute on function public.stats_visites(integer) to authenticated;
+
+-- Comptes collaborateurs (créés depuis l'admin par le propriétaire)
+alter table public.admins add column if not exists nom text;
+alter table public.admins add column if not exists role text not null default 'collaborateur';
+update public.admins set role = 'proprietaire', nom = coalesce(nom, 'Sadia Guy Otniel') where email = 'otnielgalerie@proton.me';

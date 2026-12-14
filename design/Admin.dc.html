@@ -73,6 +73,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.6}
 </sc-if>
 <sc-if value="{{modeReset}}" hint-placeholder-val="{{ false }}">
 <label class="lbl">Nouveau mot de passe (8 caractères minimum)<input class="inp" type="password" autocomplete="new-password" value="{{lg.pass}}" onChange="{{lgPass}}"></label>
+<label class="lbl">Confirmez le mot de passe<input class="inp" type="password" autocomplete="new-password" value="{{lg.pass2}}" onChange="{{lgPass2}}" onKeyDown="{{resetKey}}"></label>
 <button type="button" class="press" onClick="{{doReset}}" style="min-height: 52px; border: 0; border-radius: 999px; background: #B8461A; color: #fff; font-size: 14px; font-weight: 800">Enregistrer le mot de passe</button>
 </sc-if>
 <sc-if value="{{hasLgMsg}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 12px; background: {{lgMsgBg}}; color: {{lgMsgFg}}; font-size: 13px; font-weight: 600">{{lgMsg}}</p></sc-if>
@@ -98,7 +99,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.6}
 <button type="button" class="nav" onClick="{{goSet}}" aria-current="{{curSet}}" style="background: {{bgSet}}; color: {{fgSet}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Paramètres</button>
 </nav>
 <div style="margin-top: auto; padding: 16px; border-radius: 16px; background: rgba(251,245,238,.06); border: 1px solid rgba(251,245,238,.1)">
-<div style="display: flex; align-items: center; gap: 12px"><span style="width: 40px; height: 40px; border-radius: 50%; background: #E8955F; color: #2E150D; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">SG</span><span style="line-height: 1.3"><span style="display: block; font-weight: 700; font-size: 14px">Sadia Guy Otniel</span><span style="display: block; font-size: 12px; color: rgba(251,245,238,.6); word-break: break-all">{{userEmail}}</span></span></div>
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: #E8955F; color: #2E150D; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">{{meIni}}</span><span style="line-height: 1.3; min-width: 0"><span style="display: block; font-weight: 700; font-size: 14px">{{meName}}</span><span style="display: block; font-size: 12px; color: rgba(251,245,238,.6); word-break: break-all">{{userEmail}}</span></span></div>
 <button type="button" onClick="{{logout}}" style="margin-top: 14px; width: 100%; min-height: 40px; border-radius: 10px; border: 0; background: rgba(251,245,238,.1); color: #FBF5EE; font-size: 13px; font-weight: 700">Se déconnecter</button>
 <a href="Main.dc.html" target="_blank" rel="noopener" style="margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; border-radius: 10px; border: 1px solid rgba(251,245,238,.2); color: #FBF5EE; font-size: 13px; font-weight: 700">Voir le site<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
 </div>
@@ -459,10 +460,27 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.6}
 <div style="display: flex; flex-direction: column; gap: 20px">
 <div class="card" style="padding: 24px">
 <h2 style="margin: 0; font-size: 17px">Comptes administrateurs</h2>
+<p style="margin: 6px 0 0; font-size: 13px; color: #8A5A44">Personnes qui peuvent se connecter à cet espace.</p>
 <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; align-items: center; gap: 12px"><span style="width: 38px; height: 38px; border-radius: 50%; background: #E8955F; color: #2E150D; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">SG</span><span style="flex: 1"><span style="display: block; font-weight: 700">Sadia Guy Otniel</span><span style="font-size: 12px; color: #8A5A44">Accès complet</span></span><span class="pill" style="background: #3E1D13; color: #FBF5EE">Propriétaire</span></div>
-<div style="display: flex; align-items: center; gap: 12px"><span style="width: 38px; height: 38px; border-radius: 50%; background: #F3E7DA; color: #6B3626; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">+</span><span style="flex: 1"><span style="display: block; font-weight: 700">Collaborateur</span><span style="font-size: 12px; color: #8A5A44">Commandes et messages uniquement</span></span><button type="button" class="press" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #E5D4C2; background: #fff; color: #6B3626; font-size: 12px; font-weight: 800">Inviter</button></div>
+<sc-for list="{{team}}" as="m" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 12px"><span style="width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; background: {{m.av}}; color: #2E150D; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">{{m.ini}}</span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 700">{{m.nom}}</span><span style="display: block; font-size: 12px; color: #8A5A44; word-break: break-all">{{m.email}}</span></span><span class="pill" style="background: {{m.pbg}}; color: {{m.pfg}}">{{m.role}}</span><sc-if value="{{m.canDel}}" hint-placeholder-val="{{ false }}"><button type="button" class="press" onClick="{{m.del}}" aria-label="Retirer l’accès de {{m.nom}}" style="width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; border: 1.5px solid #E5D4C2; background: #fff; color: #C2412D; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg></button></sc-if></div></sc-for>
 </div>
+<sc-if value="{{canManage}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{cfClosed}}" hint-placeholder-val="{{ true }}"><button type="button" class="press" onClick="{{cfOpen}}" style="margin-top: 16px; width: 100%; min-height: 44px; border-radius: 999px; border: 1.5px dashed #B8461A; background: #FFF8F2; color: #B8461A; font-size: 13px; font-weight: 800">+ Ajouter un collaborateur</button></sc-if>
+<sc-if value="{{cfShown}}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="margin-top: 16px; padding: 18px; border-radius: 16px; background: #FBF5EE; border: 1px solid #EADBC8; display: flex; flex-direction: column; gap: 12px">
+<strong style="font-size: 15px">Nouveau collaborateur</strong>
+<label class="lbl">Nom complet<input class="inp" type="text" autocomplete="off" value="{{cf.nom}}" onChange="{{cfNom}}" placeholder="Ex. Aya Kouassi"></label>
+<label class="lbl">E-mail de connexion<input class="inp" type="email" autocomplete="off" value="{{cf.email}}" onChange="{{cfEmail}}" placeholder="prenom@exemple.com"></label>
+<label class="lbl">Mot de passe provisoire (8 caractères minimum)<span style="display: flex; gap: 8px"><input class="inp" type="text" autocomplete="new-password" value="{{cf.pass}}" onChange="{{cfPass}}" style="font-family: monospace"><button type="button" class="press" onClick="{{cfGen}}" style="flex-shrink: 0; min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #E5D4C2; background: #fff; color: #6B3626; font-size: 12px; font-weight: 800">Générer</button></span></label>
+<p style="margin: 0; font-size: 12px; color: #8A5A44">Le collaborateur aura accès à tout l’espace (œuvres, commandes, messages, statistiques), sauf la gestion des comptes. À sa première connexion, il devra choisir son propre mot de passe.</p>
+<sc-if value="{{cfHasMsg}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #FDECEA; color: #9B2C1F; font-size: 13px; font-weight: 600">{{cfMsg}}</p></sc-if>
+<div style="display: flex; gap: 10px"><button type="button" class="press" onClick="{{cfCancel}}" style="flex: 1; min-height: 44px; border-radius: 999px; border: 1.5px solid #E5D4C2; background: #fff; color: #6B3626; font-size: 13px; font-weight: 800">Annuler</button><button type="button" class="press" onClick="{{cfCreate}}" style="flex: 2; min-height: 44px; border: 0; border-radius: 999px; background: #B8461A; color: #fff; font-size: 13px; font-weight: 800">{{cfBtn}}</button></div>
+</div>
+</sc-if>
+<sc-if value="{{cfHasDone}}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="margin-top: 16px; padding: 16px; border-radius: 16px; background: #E3F3E8; color: #1E4D2E; font-size: 13px; line-height: 1.6"><strong style="display: block; font-size: 14px">Compte créé pour {{cfDone.nom}}</strong>Transmettez-lui ses identifiants : <strong>{{cfDone.email}}</strong> et le mot de passe provisoire <strong style="font-family: monospace">{{cfDone.pass}}</strong>. Page de connexion : <strong>www.otnielgalerie.com/admin</strong>. Il devra choisir son propre mot de passe dès sa première connexion.<button type="button" onClick="{{cfDoneOk}}" style="display: block; margin-top: 8px; border: 0; background: none; padding: 0; color: #1E6B3A; font-weight: 800; text-decoration: underline">J’ai transmis les identifiants</button></div>
+</sc-if>
+</sc-if>
 </div>
 <div class="card" style="padding: 24px">
 <h2 style="margin: 0; font-size: 17px">Moyens de paiement actifs</h2>
@@ -520,13 +538,13 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = {
-      auth: 'boot', mode: 'login', lg: { email: '', pass: '' }, lgMsg: '', lgOk: false, busy: false, user: null,
+      auth: 'boot', mode: 'login', lg: { email: '', pass: '', pass2: '' }, lgMsg: '', lgOk: false, busy: false, user: null,
       tab: 'dash', fcat: 'all', q: '', drawer: null, d: null, dErr: false, dFile: null,
       of: 'all', osel: null, msel: null,
       prods: [], orders: [], msgs: [], rdv: [], news: [], wait: [],
       nd: { title: '', date: '', text: '', file: null, preview: '' }, ndErr: false,
       rf: { nom: '', tel: '', date: '', heure: '', motif: '' },
-      toast: '', st: null, stDays: 30, stLoading: false, stErr: ''
+      toast: '', st: null, stDays: 30, stLoading: false, stErr: '', team: [], cf: { nom: '', email: '', pass: '' }, cfOpen: false, cfBusy: false, cfMsg: '', cfDone: null
     };
   }
   db() { return adminDb(); }
@@ -545,6 +563,12 @@ class Component extends DCLogic {
   onSession(session) {
     if (this.state.mode === 'reset') return;
     if (!session) { this.setState({ auth: 'out' }); return; }
+    const meta = (session.user && session.user.user_metadata) || {};
+    if (meta.must_change_pw && !this.pwChanged) {
+      this.setState({ auth: 'out', mode: 'reset', user: session.user, lg: { email: session.user.email, pass: '', pass2: '' }, lgOk: true,
+        lgMsg: 'Bienvenue ' + (meta.nom || '') + ' ! Pour sécuriser votre compte, choisissez maintenant votre mot de passe personnel.' });
+      return;
+    }
     this.setState({ auth: 'in', user: session.user });
     try { window.localStorage.setItem('og_admin', '1'); } catch (e) {}
     this.loadAll();
@@ -553,20 +577,21 @@ class Component extends DCLogic {
   fail(e) { this.flash('Erreur : ' + ((e && e.message) || 'action impossible')); }
   async loadAll() {
     const c = this.db();
-    const [o, cm, m, r, a, w] = await Promise.all([
+    const [o, cm, m, r, a, w, ad] = await Promise.all([
       c.from('oeuvres').select('*').order('ordre', { ascending: true }),
       c.from('commandes').select('*').order('created_at', { ascending: false }),
       c.from('messages').select('*').order('created_at', { ascending: false }),
       c.from('rendez_vous').select('*').order('date_rdv', { ascending: true }),
       c.from('actualites').select('*').order('created_at', { ascending: false }),
-      c.from('liste_attente_photo').select('*').order('created_at', { ascending: false })
+      c.from('liste_attente_photo').select('*').order('created_at', { ascending: false }),
+      c.from('admins').select('*').order('created_at', { ascending: true })
     ]);
     const err = [o, cm, m, r, a, w].find((x) => x.error);
     if (err) {
       const msg = err.error.message || '';
       this.flash(/permission|policy|denied|row-level/i.test(msg) ? 'Ce compte n’est pas autorisé comme administrateur.' : 'Erreur de chargement : ' + msg);
     }
-    this.setState({ prods: o.data || [], orders: cm.data || [], msgs: m.data || [], rdv: r.data || [], news: a.data || [], wait: w.data || [] });
+    this.setState({ prods: o.data || [], orders: cm.data || [], msgs: m.data || [], rdv: r.data || [], news: a.data || [], wait: w.data || [], team: (ad && ad.data) || [] });
   }
   async loadStats(days) {
     const n = days || this.state.stDays;
@@ -592,8 +617,8 @@ class Component extends DCLogic {
     Object.assign(v, {
       booting: s.auth === 'boot', needLogin: s.auth === 'out', authed: s.auth === 'in',
       modeLogin: s.mode === 'login', modeForgot: s.mode === 'forgot', modeReset: s.mode === 'reset',
-      loginTitle: s.mode === 'reset' ? 'Nouveau mot de passe' : (s.mode === 'forgot' ? 'Mot de passe oublié' : 'Connexion'),
-      lg, lgEmail: (e) => this.setState({ lg: Object.assign({}, lg, { email: e.target.value }) }), lgPass: (e) => this.setState({ lg: Object.assign({}, lg, { pass: e.target.value }) }),
+      loginTitle: s.mode === 'reset' ? 'Choisissez votre mot de passe' : (s.mode === 'forgot' ? 'Mot de passe oublié' : 'Connexion'),
+      lg, lgEmail: (e) => this.setState({ lg: Object.assign({}, lg, { email: e.target.value }) }), lgPass: (e) => this.setState({ lg: Object.assign({}, lg, { pass: e.target.value }) }), lgPass2: (e) => this.setState({ lg: Object.assign({}, lg, { pass2: e.target.value }) }), resetKey: (e) => { if (e.key === 'Enter') v.doReset(); },
       lgKey: (e) => { if (e.key === 'Enter') v.doLogin(); },
       hasLgMsg: !!s.lgMsg, lgMsg: s.lgMsg, lgMsgBg: s.lgOk ? '#E3F3E8' : '#FDECEA', lgMsgFg: s.lgOk ? '#1E6B3A' : '#9B2C1F',
       loginBtn: s.busy ? 'Connexion…' : 'Se connecter',
@@ -611,12 +636,14 @@ class Component extends DCLogic {
       },
       doReset: async () => {
         if ((lg.pass || '').length < 8) { this.setState({ lgMsg: 'Le mot de passe doit contenir au moins 8 caractères.', lgOk: false }); return; }
-        const { error } = await this.db().auth.updateUser({ password: lg.pass });
+        if (lg.pass !== lg.pass2) { this.setState({ lgMsg: 'Les deux mots de passe ne sont pas identiques.', lgOk: false }); return; }
+        const { error } = await this.db().auth.updateUser({ password: lg.pass, data: { must_change_pw: false } });
+        if (!error) this.pwChanged = true;
         if (error) { this.setState({ lgMsg: 'Impossible d’enregistrer : ' + error.message, lgOk: false }); return; }
-        this.setState({ mode: 'login', lg: { email: lg.email, pass: '' }, lgMsg: '' });
+        this.setState({ mode: 'login', lg: { email: lg.email, pass: '', pass2: '' }, lgMsg: '' });
         const { data } = await this.db().auth.getSession(); this.onSession(data.session);
       },
-      logout: async () => { await this.db().auth.signOut(); this.setState({ auth: 'out', mode: 'login' }); },
+      logout: async () => { await this.db().auth.signOut(); this.pwChanged = false; this.setState({ auth: 'out', mode: 'login', lgMsg: '' }); },
       refresh: () => { this.loadAll(); if (this.state.tab === 'stats') this.loadStats(); this.flash('Données actualisées'); },
       userEmail: (s.user && s.user.email) || ''
     });
@@ -855,6 +882,60 @@ class Component extends DCLogic {
       const steps = [['visite', 'Visite du site'], ['oeuvre', 'Œuvre consultée'], ['acheter', 'Clic sur « Acheter »'], ['ajout', 'Ajout au panier'], ['panier', 'Page panier'], ['commande', 'Commande envoyée'], ['paye', 'Paiement en ligne réussi']];
       v.stFunnel = steps.map(([k, label], i) => { const n = f[k] || 0; return { label, n: nf(n), w: top ? Math.max(0, Math.round(100 * n / top)) + '%' : '0%', pct: top ? Math.round(100 * n / top) + ' %' : '—', color: i === steps.length - 1 ? '#1E6B3A' : (i >= 5 ? '#6B3626' : '#B8461A') }; });
       v.stConv = top ? (Math.round(1000 * (f.commande || 0) / top) / 10) + ' %' : '—';
+    }
+
+    /* ---------- Comptes administrateurs ---------- */
+    {
+      const ini = (n) => String(n || '?').trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join('').toUpperCase();
+      const myEmail = ((s.user && s.user.email) || '').toLowerCase();
+      const meta = (s.user && s.user.user_metadata) || {};
+      const meRow = s.team.find((t) => (t.email || '').toLowerCase() === myEmail) || {};
+      const myName = meRow.nom || meta.nom || (meRow.role === 'proprietaire' ? 'Sadia Guy Otniel' : myEmail.split('@')[0]);
+      v.meName = myName; v.meIni = ini(myName);
+      const owner = meRow.role === 'proprietaire';
+      v.canManage = owner;
+      v.team = s.team.map((t) => {
+        const own = t.role === 'proprietaire', me = (t.email || '').toLowerCase() === myEmail;
+        const nom = t.nom || (own ? 'Sadia Guy Otniel' : t.email);
+        return { nom: nom + (me ? ' (vous)' : ''), email: t.email, ini: ini(nom), av: own ? '#E8955F' : '#F3E7DA',
+          role: own ? 'Propriétaire' : 'Collaborateur', pbg: own ? '#3E1D13' : '#F3E7DA', pfg: own ? '#FBF5EE' : '#6B3626',
+          canDel: owner && !own && !me,
+          del: async () => {
+            if (!window.confirm('Retirer l’accès de ' + nom + ' ? Son compte sera supprimé et il ne pourra plus se connecter.')) return;
+            const { data } = await this.db().auth.getSession();
+            const r = await fetch('/api/admin/collaborateurs', { method: 'DELETE', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (data.session && data.session.access_token) }, body: JSON.stringify({ email: t.email }) });
+            const j = await r.json().catch(() => ({}));
+            if (j.ok) { this.flash('Accès retiré pour ' + nom); this.loadAll(); } else this.flash('Suppression impossible (' + (j.error || r.status) + ')');
+          } };
+      });
+      const cf = s.cf, set = (k) => (e) => this.setState({ cf: Object.assign({}, cf, { [k]: e.target.value }), cfMsg: '' });
+      v.cf = cf; v.cfNom = set('nom'); v.cfEmail = set('email'); v.cfPass = set('pass');
+      v.cfShown = s.cfOpen; v.cfClosed = !s.cfOpen && !s.cfDone; v.cfHasMsg = !!s.cfMsg; v.cfMsg = s.cfMsg;
+      v.cfHasDone = !!s.cfDone; v.cfDone = s.cfDone || {}; v.cfBtn = s.cfBusy ? 'Création…' : 'Créer le compte';
+      v.cfOpen = () => this.setState({ cfOpen: true, cfMsg: '', cfDone: null });
+      v.cfCancel = () => this.setState({ cfOpen: false, cfMsg: '', cf: { nom: '', email: '', pass: '' } });
+      v.cfDoneOk = () => this.setState({ cfDone: null });
+      v.cfGen = () => {
+        const A = 'ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789', a = new Uint32Array(12); window.crypto.getRandomValues(a);
+        let p = ''; a.forEach((x) => { p += A[x % A.length]; }); this.setState({ cf: Object.assign({}, cf, { pass: p.slice(0, 4) + '-' + p.slice(4, 8) + '-' + p.slice(8) }), cfMsg: '' });
+      };
+      const MSG = { nom_requis: 'Indiquez le nom complet.', email_invalide: 'Adresse e-mail invalide.', mdp_trop_court: 'Le mot de passe doit contenir au moins 8 caractères.',
+        deja_admin: 'Cette personne a déjà un accès.', compte_existe: 'Un compte existe déjà avec cet e-mail.', reserve_proprietaire: 'Seul le propriétaire peut créer des comptes.',
+        non_autorise: 'Session expirée : reconnectez-vous.', non_configure: 'Serveur non configuré.' };
+      v.cfCreate = async () => {
+        if (s.cfBusy) return;
+        const nom = cf.nom.trim(), email = cf.email.trim().toLowerCase(), pass = cf.pass;
+        if (nom.length < 2) { this.setState({ cfMsg: MSG.nom_requis }); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { this.setState({ cfMsg: MSG.email_invalide }); return; }
+        if (pass.length < 8) { this.setState({ cfMsg: MSG.mdp_trop_court }); return; }
+        this.setState({ cfBusy: true, cfMsg: '' });
+        const { data } = await this.db().auth.getSession();
+        const r = await fetch('/api/admin/collaborateurs', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (data.session && data.session.access_token) }, body: JSON.stringify({ nom, email, password: pass }) });
+        const j = await r.json().catch(() => ({}));
+        if (!j.ok) { this.setState({ cfBusy: false, cfMsg: MSG[j.error] || ('Création impossible (' + (j.error || r.status) + ').') }); return; }
+        this.setState({ cfBusy: false, cfOpen: false, cfDone: { nom, email, pass }, cf: { nom: '', email: '', pass: '' } });
+        this.loadAll();
+      };
     }
     return v;
   }
