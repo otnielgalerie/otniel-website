@@ -300,3 +300,6 @@ grant execute on function public.stats_visites(integer) to authenticated;
 alter table public.admins add column if not exists nom text;
 alter table public.admins add column if not exists role text not null default 'collaborateur';
 update public.admins set role = 'proprietaire', nom = coalesce(nom, 'Sadia Guy Otniel') where email = 'otnielgalerie@proton.me';
+
+-- Prix promotionnel (0 ou vide = pas de promotion)
+alter table public.oeuvres add column if not exists prix_promo integer check (prix_promo is null or prix_promo > 0);

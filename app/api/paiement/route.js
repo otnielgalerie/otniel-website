@@ -39,13 +39,14 @@ export async function POST(req) {
   if (ids.length === 0 || items.some((x) => !x || typeof x.id !== 'string')) {
     return NextResponse.json({ ok: false, error: 'prix_sur_demande' }, { status: 400 });
   }
-  const { data: rows, error: e1 } = await db.from('oeuvres').select('id, nom, prix, statut, visible').in('id', ids);
+  const { data: rows, error: e1 } = await db.from('oeuvres').select('id, nom, prix, prix_promo, statut, visible').in('id', ids);
   if (e1) return NextResponse.json({ ok: false, error: 'base_indisponible', detail: String(e1.message || '').slice(0, 200) }, { status: 502 });
   const map = new Map((rows || []).map((r) => [r.id, r]));
   let total = 0;
   const articles = [];
   for (const it of items) {
     const o = map.get(it.id);
+    if (o && o.prix_promo > 0 && o.prix_promo < o.prix) o.prix = o.prix_promo;
     if (!o || !o.visible || !o.prix) return NextResponse.json({ ok: false, error: 'prix_sur_demande', oeuvre: it.id }, { status: 400 });
     if (o.statut === 'vendue') return NextResponse.json({ ok: false, error: 'oeuvre_vendue', oeuvre: o.nom }, { status: 409 });
     total += o.prix;

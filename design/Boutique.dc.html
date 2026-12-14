@@ -118,8 +118,9 @@ button:focus-visible,a:focus-visible{outline:2px solid #B8461A;outline-offset:3p
 <h3 style="margin: 10px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px; line-height: 1.05">{{c.name}}</h3>
 <div style="margin-top: 6px; font-size: 13px; color: #8A5A44">{{c.meta}}{{c.vsuffix}}</div>
 <div style="margin-top: 12px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px">
-<span style="font-weight: 700; font-size: 15px">{{c.price}}</span>
+<span style="font-weight: 700; font-size: 15px; color: {{c.priceColor}}">{{c.price}}</span>
 <sc-if value="{{c.hasOld}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #8A5A44; text-decoration: line-through">{{c.old}}</span></sc-if>
+<sc-if value="{{c.hasPromo}}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 8px; border-radius: 999px; background: #B8461A; color: #fff; font-size: 11px; font-weight: 800">Promo {{c.promo}}</span></sc-if>
 <sc-if value="{{c.hasNote}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: #B8461A">{{c.note}}</span></sc-if>
 </div>
 <button class="examine" onClick="{{c.buy}}" style="margin-top: 12px; min-height: 44px; padding: 0; border: 0; background: transparent; color: #6B3626; font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 10px"><span style="border-bottom: 1px solid currentColor; padding-bottom: 3px">Acheter</span><span class="arr" aria-hidden="true">→</span></button>
@@ -139,7 +140,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #B8461A;outline-offset:3p
 <p style="margin: 24px 0 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; line-height: 1.5">{{b.story}}</p>
 <div style="margin-top: 24px; padding: 16px 0; border-top: 1px solid #E2D0BE; border-bottom: 1px solid #E2D0BE; font-size: 14px; line-height: 1.7; color: #7A4A38">{{b.medium}}<br>{{b.meta}}</div>
 <div style="margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
-<span style="font-weight: 700; font-size: 18px">{{b.price}}</span>
+<span style="display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px"><span style="font-weight: 700; font-size: 18px; color: {{b.priceColor}}">{{b.price}}</span><sc-if value="{{b.hasOld}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #8A5A44; text-decoration: line-through">{{b.old}}</span></sc-if><sc-if value="{{b.hasPromo}}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 8px; border-radius: 999px; background: #B8461A; color: #fff; font-size: 11px; font-weight: 800">Promo {{b.promo}}</span></sc-if></span>
 <button onClick="{{b.buy}}" style="min-height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background: #6B3626; color: #FBF5EE; font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase">Acheter</button>
 </div>
 </div>
@@ -192,7 +193,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #B8461A;outline-offset:3p
 <div class="cas" style="display: flex; flex-direction: column">
 <div style="font-size: 11px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: #B8461A">{{o.badge}} · {{o.catName}}</div>
 <h2 style="margin: 14px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(40px, 3.6vw, 56px); line-height: 1">{{o.name}}</h2>
-<div style="margin-top: 10px; font-size: 14px; color: #8A5A44">{{o.meta}} · <strong style="color: #6B3626">{{o.price}}</strong></div>
+<div style="margin-top: 10px; font-size: 14px; color: #8A5A44">{{o.meta}} · <strong style="color: {{o.priceColor}}">{{o.price}}</strong><sc-if value="{{o.hasOld}}" hint-placeholder-val="{{ false }}"> <span style="text-decoration: line-through">{{o.old}}</span></sc-if></div>
 <sc-if value="{{o.hasSw}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Couleurs" style="margin-top: 18px; display: flex; align-items: center; gap: 16px"><sc-for list="{{o.sw}}" as="s" hint-placeholder-count="3"><button class="sw" onClick="{{s.pick}}" aria-label="Couleur : {{s.label}}" aria-pressed="{{s.pressed}}" style="background: {{s.color}}; box-shadow: 0 0 0 2px #FBF5EE, 0 0 0 3.5px {{s.ring}}"></button></sc-for><span style="font-size: 13px; color: #8A5A44">{{o.vlabel}}</span></div></sc-if>
 <div role="tablist" aria-label="Modes de vue" style="position: relative; margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #DCC7B2; border-radius: 999px; padding: 4px">
 <span class="tabind" aria-hidden="true" style="position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 999px; background: #6B3626; transform: translateX({{tabX}})"></span>
@@ -216,7 +217,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #B8461A;outline-offset:3p
 <div role="radiogroup" aria-label="Finition" style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px">
 <sc-for list="{{fins}}" as="fo" hint-placeholder-count="3"><button role="radio" aria-checked="{{fo.sel}}" onClick="{{fo.pick}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 18px; border-radius: 14px; border: 1px solid {{fo.border}}; background: {{fo.bg}}; color: #6B3626; font-size: 14px; font-weight: 600; text-align: left"><span style="display: flex; align-items: center; gap: 12px"><span style="width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #6B3626; display: grid; place-items: center"><span style="width: 8px; height: 8px; border-radius: 50%; background: #6B3626; opacity: {{fo.dot}}"></span></span>{{fo.label}}</span><span style="font-size: 12px; color: #8A5A44">{{fo.note}}</span></button></sc-for>
 </div>
-<div style="margin-top: 22px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid #E2D0BE"><span style="font-size: 13px; color: #8A5A44">Montant de l'œuvre</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 500">{{o.price}}</span></div>
+<div style="margin-top: 22px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid #E2D0BE"><span style="font-size: 13px; color: #8A5A44">Montant de l'œuvre</span><span style="display: inline-flex; align-items: baseline; gap: 10px"><sc-if value="{{o.hasOld}}" hint-placeholder-val="{{ false }}"><span style="font-size: 16px; color: #8A5A44; text-decoration: line-through">{{o.old}}</span></sc-if><span style="font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 500; color: {{o.priceColor}}">{{o.price}}</span></span></div>
 <button onClick="{{addSel}}" style="margin-top: 18px; width: 100%; min-height: 56px; border: 0; border-radius: 999px; background: #6B3626; color: #FBF5EE; font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase">Ajouter à ma sélection</button>
 </div>
 </div>
@@ -326,10 +327,10 @@ class Component extends DCLogic {
       const m = MOUNT[r.categorie] || MOUNT.lamp;
       const badge = r.statut === 'vendue' ? 'Vendue' : (r.statut === 'reservee' ? 'Réservée' : (r.badge || (b && b.badge) || 'Pièce unique'));
       if (b) {
-        const variants = b.variants.map((v, j) => Object.assign({}, v, { priceN: r.prix || null, dims: r.dimensions || v.dims, img: j === 0 && r.image_url && r.image_url.indexOf('/_blob/') !== 0 ? img(r.image_url) : v.img }));
+        const variants = b.variants.map((v, j) => Object.assign({}, v, { priceN: r.prix || null, old: r.prix_avant ? this.fmt(r.prix_avant) + (v.suffix || '') : '', pct: r.prix_avant ? Math.round(100 * (r.prix_avant - r.prix) / r.prix_avant) : 0, dims: r.dimensions || v.dims, img: j === 0 && r.image_url && r.image_url.indexOf('/_blob/') !== 0 ? img(r.image_url) : v.img }));
         return Object.assign({}, b, { name: r.nom, cat: r.categorie, catLabel: r.categorie_label || b.catLabel, badge, feature: !!r.piece_maitresse, story: r.description || b.story, variants });
       }
-      return { id: r.id, name: r.nom, cat: r.categorie, badge, mount: m[0], hcm: m[1], catLabel: r.categorie_label || m[2], feature: !!r.piece_maitresse, story: r.description || '', medium: '', pos: 'center', variants: [{ label: '', color: '', img: img(r.image_url), priceN: r.prix || null, dims: r.dimensions || '' }] };
+      return { id: r.id, name: r.nom, cat: r.categorie, badge, mount: m[0], hcm: m[1], catLabel: r.categorie_label || m[2], feature: !!r.piece_maitresse, story: r.description || '', medium: '', pos: 'center', variants: [{ label: '', color: '', img: img(r.image_url), priceN: r.prix || null, old: r.prix_avant ? this.fmt(r.prix_avant) : '', pct: r.prix_avant ? Math.round(100 * (r.prix_avant - r.prix) / r.prix_avant) : 0, dims: r.dimensions || '' }] };
     });
   }
   componentDidUpdate(pp, ps) {
@@ -372,7 +373,7 @@ class Component extends DCLogic {
       id: p.id, name: p.name, badge: p.badge, story: p.story, medium: p.medium, img: v.img, pos: v.pos || p.pos || 'center',
       meta: p.catLabel + (dims ? ' · ' + dims : ''), vsuffix: p.variants.length > 1 ? ' · ' + v.label : '',
       price: v.priceN ? this.fmt(v.priceN) + (v.suffix || '') : 'Prix sur demande',
-      hasOld: !!v.old, old: v.old || '', hasNote: !!v.note, note: v.note || '',
+      priceColor: v.pct ? '#B8461A' : 'inherit', hasOld: !!v.old, old: v.old || '', hasPromo: !!v.pct, promo: v.pct ? '−' + v.pct + ' %' : '', hasNote: !!v.note, note: v.note || '',
       imgs: p.variants.map((w, j) => ({ src: w.img, pos: w.pos || p.pos || 'center', o: j === i ? 1 : 0, alt: j === i ? p.name + (w.label ? ' — ' + w.label : '') : '' })),
       hasSw: p.variants.length > 1, vlabel: v.label,
       sw: p.variants.map((w, j) => ({ label: w.label, color: w.color, pressed: j === i ? 'true' : 'false', ring: j === i ? '#6B3626' : 'transparent', pick: () => this.pickV(p, j) })),

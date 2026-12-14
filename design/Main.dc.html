@@ -140,7 +140,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #B8461A;outline-offset:3p
 <div style="margin-top: 22px; padding: 16px 0; border-top: 1px solid #E2D0BE; border-bottom: 1px solid #E2D0BE; font-size: 14px; line-height: 1.7; color: #7A4A38">{{f.medium}}<br>{{f.dims}}</div>
 <p style="margin: 20px 0 0; font-size: 16px; line-height: 1.8; color: #5A3A30">{{f.story}}</p>
 <div style="margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
-<span style="font-weight: 800; font-size: 18px; margin-right: 8px">{{f.price}}</span>
+<span style="font-weight: 800; font-size: 18px; margin-right: 8px">{{f.price}}<sc-if value="{{f.hasOld}}" hint-placeholder-val="{{ false }}"> <span style="font-size: 14px; font-weight: 500; color: #8A5A44; text-decoration: line-through">{{f.old}}</span></sc-if></span>
 <button onClick="{{f.add}}" style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: #6B3626; color: #FBF5EE; font-weight: 700; font-size: 14px">Ajouter au panier</button>
 <a href="{{f.shop}}" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 6px; font-weight: 700; font-size: 14px; border-bottom: 1.5px solid currentColor">Voir la fiche</a>
 </div>
@@ -193,7 +193,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #B8461A;outline-offset:3p
 <article class="pcard sr" style="display: flex; flex-direction: column">
 <a href="{{p.shop}}" style="display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #EADCCC"><img src="{{p.img}}" alt="{{p.title}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
 <div style="padding-top: 16px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
-<div><div style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 500; line-height: 1.1">{{p.title}}</div><div style="margin-top: 4px; font-size: 13px; color: #8A5A44">{{p.cat}} · {{p.price}}</div></div>
+<div><div style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 500; line-height: 1.1">{{p.title}}</div><div style="margin-top: 4px; font-size: 13px; color: #8A5A44">{{p.cat}} · {{p.price}}<sc-if value="{{p.hasOld}}" hint-placeholder-val="{{ false }}"> <span style="text-decoration: line-through">{{p.old}}</span></sc-if></div></div>
 <button onClick="{{p.add}}" aria-label="Ajouter {{p.title}} au panier" style="flex: none; width: 44px; height: 44px; border: 1.5px solid #6B3626; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button>
 </div>
 </article>
@@ -344,7 +344,7 @@ class Component extends DCLogic {
         const own = r.image_url && r.image_url.indexOf('/_blob/') !== 0;
         return Object.assign({}, b, {
           title: base[r.id] ? b.title : r.nom, img: own ? r.image_url : (b.img || r.image_url), priceN: r.prix || null,
-          price: r.prix ? og.fmt(r.prix) + (r.id === 'f1' ? ' le trio' : '') : '', dims: r.dimensions || b.dims || 'Dimensions sur demande',
+          price: r.prix ? og.fmt(r.prix) + (r.id === 'f1' ? ' le trio' : '') : '', old: r.prix_avant ? og.fmt(r.prix_avant) : '', dims: r.dimensions || b.dims || 'Dimensions sur demande',
           story: r.description || b.story
         });
       });
@@ -577,12 +577,12 @@ class Component extends DCLogic {
     const cd = vis[ci] || all[0];
     const c = { title: cd.title, shop: 'Boutique.dc.html#oeuvre-' + cd.pid };
     const fd = vis[fi === null ? ci : fi] || cd;
-    const f = Object.assign({}, fd, { num: pad((fi === null ? ci : fi) + 1) + ' / ' + pad(n), year: '[Année]', price: fd.price || 'Prix sur demande', shop: 'Boutique.dc.html#oeuvre-' + fd.pid, add: () => this.toast(fd.title, fd.img, fd) });
+    const f = Object.assign({}, fd, { num: pad((fi === null ? ci : fi) + 1) + ' / ' + pad(n), year: '[Année]', price: fd.price || 'Prix sur demande', hasOld: !!fd.old, old: fd.old || '', shop: 'Boutique.dc.html#oeuvre-' + fd.pid, add: () => this.toast(fd.title, fd.img, fd) });
     const chips = [['all', 'Toutes les pièces'], ['pagne', 'Pagne & Tissage'], ['sculpt', 'Sculptures & Bois']].map(([id, label]) => {
       const on = this.state.filter === id;
       return { label, pressed: on ? 'true' : 'false', bg: on ? '#6B3626' : 'transparent', fg: on ? '#FBF5EE' : '#6B3626', border: on ? '#6B3626' : '#CDB59C', pick: this.pick[id] };
     });
-    const featured = [0, 3, 1, 4].filter((i) => all[i]).map((i) => { const d = all[i]; return { title: d.title, cat: d.cat, img: d.img, shop: 'Boutique.dc.html#oeuvre-' + d.pid, price: d.price || 'Prix sur demande', bg: 'transparent', fg: '#6B3626', add: () => this.toast(d.title, d.img, d) }; });
+    const featured = [0, 3, 1, 4].filter((i) => all[i]).map((i) => { const d = all[i]; return { title: d.title, cat: d.cat, img: d.img, shop: 'Boutique.dc.html#oeuvre-' + d.pid, price: d.price || 'Prix sur demande', hasOld: !!d.old, old: d.old || '', bg: 'transparent', fg: '#6B3626', add: () => this.toast(d.title, d.img, d) }; });
     const news = (this.state.news || []).map((a) => ({ titre: a.titre, texte: a.texte, img: a.image_url || '', hasImg: !!a.image_url, date: a.date_evenement ? new Date(a.date_evenement + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '' }));
     const on = !!this.state.tOn, door = this.state.door;
     return {

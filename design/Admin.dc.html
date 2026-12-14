@@ -282,14 +282,15 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.6}
 </div>
 <div class="card" style="overflow-x: auto">
 <table class="tbl">
-<thead><tr><th>Œuvre</th><th>Catégorie</th><th>Statut</th><th>Prix</th><th>Accueil</th><th><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Actions</span></th></tr></thead>
+<thead><tr><th>Œuvre</th><th>Catégorie</th><th>Statut</th><th>Prix</th><th>Prix promo</th><th>Accueil</th><th><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Actions</span></th></tr></thead>
 <tbody>
 <sc-for list="{{plist}}" as="p" hint-placeholder-count="8">
 <tr class="row">
 <td><span style="display: flex; align-items: center; gap: 14px"><img src="{{p.img}}" alt="" width="52" height="52" style="width: 52px; height: 52px; border-radius: 12px; object-fit: cover; flex-shrink: 0"><span><span style="display: block; font-weight: 700">{{p.name}}</span><span style="font-size: 12px; color: #8A5A44">Réf. {{p.ref}}</span></span></span></td>
 <td style="color: #6B3626">{{p.catLabel}}</td>
 <td><span class="pill" style="background: {{p.sbg}}; color: {{p.sfg}}">{{p.status}}</span></td>
-<td style="white-space: nowrap; font-weight: 700; color: {{p.pcolor}}">{{p.priceLabel}}</td>
+<td style="white-space: nowrap; font-weight: 700; color: {{p.pcolor}}"><span style="text-decoration: {{p.strike}}; opacity: {{p.pop}}">{{p.priceLabel}}</span></td>
+<td style="white-space: nowrap"><span style="display: flex; align-items: center; gap: 8px"><input class="inp" type="number" inputmode="numeric" min="0" step="500" aria-label="Prix promotionnel de {{p.name}}" value="{{p.promoVal}}" onChange="{{p.promoInput}}" onBlur="{{p.promoSave}}" onKeyDown="{{p.promoKey}}" placeholder="0" style="width: 120px; min-height: 40px; padding: 8px 10px; font-size: 14px; border-color: {{p.promoBd}}"><sc-if value="{{p.hasPct}}" hint-placeholder-val="{{ false }}"><span class="pill" style="background: #B8461A; color: #fff">{{p.pct}}</span></sc-if></span></td>
 <td><button type="button" class="sw" onClick="{{p.toggleHome}}" aria-pressed="{{p.homeOn}}" aria-label="Afficher dans le carrousel de l'accueil" style="background: {{p.swbg}}"><span style="transform: {{p.swx}}"></span></button></td>
 <td style="text-align: right"><button type="button" class="press" onClick="{{p.edit}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #E5D4C2; background: #fff; color: #6B3626; font-size: 13px; font-weight: 800">Modifier</button></td>
 </tr>
@@ -510,6 +511,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.6}
 <label class="lbl">Statut<select class="inp" value="{{d.status}}" onChange="{{dStatus}}"><option>Pièce unique</option><option>Édition limitée</option><option>Sur commande</option><option>Réservée</option><option>Vendue</option></select></label>
 </div>
 <label class="lbl">Prix (FCFA)<input class="inp" type="number" inputmode="numeric" min="0" step="1000" value="{{d.price}}" onChange="{{dPrice}}" placeholder="Laisser vide = « Prix sur demande »"></label>
+<label class="lbl">Prix promotionnel (FCFA)<input class="inp" type="number" inputmode="numeric" min="0" step="500" value="{{d.promo}}" onChange="{{dPromo}}" placeholder="0 = pas de promotion"><span style="font-weight: 500; font-size: 12px; color: #8A5A44">Si renseigné, le site affiche l’ancien prix barré et vend à ce prix.</span></label>
 <label class="lbl">Dimensions<input class="inp" type="text" value="{{d.dims}}" onChange="{{dDims}}" placeholder="Ex. : 1 m 70 de hauteur"></label>
 <label class="lbl">Description<textarea class="inp" value="{{d.desc}}" onChange="{{dDesc}}" placeholder="Matières, histoire de l'œuvre, entretien…"></textarea></label>
 <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 14px; background: #FBF5EE">
@@ -544,7 +546,7 @@ class Component extends DCLogic {
       prods: [], orders: [], msgs: [], rdv: [], news: [], wait: [],
       nd: { title: '', date: '', text: '', file: null, preview: '' }, ndErr: false,
       rf: { nom: '', tel: '', date: '', heure: '', motif: '' },
-      toast: '', st: null, stDays: 30, stLoading: false, stErr: '', team: [], cf: { nom: '', email: '', pass: '' }, cfOpen: false, cfBusy: false, cfMsg: '', cfDone: null
+      toast: '', pe: {}, st: null, stDays: 30, stLoading: false, stErr: '', team: [], cf: { nom: '', email: '', pass: '' }, cfOpen: false, cfBusy: false, cfMsg: '', cfDone: null
     };
   }
   db() { return adminDb(); }
@@ -707,12 +709,32 @@ class Component extends DCLogic {
     const q = s.q.trim().toLowerCase();
     const shown = s.prods.filter((p) => (s.fcat === 'all' || (s.fcat === 'noprice' ? !p.prix : (s.fcat === 'hidden' ? !p.visible : p.categorie === s.fcat))) && (!q || p.nom.toLowerCase().indexOf(q) >= 0));
     v.pEmpty = shown.length === 0;
-    const toDraft = (p) => ({ id: p.id, name: p.nom, cat: p.categorie, catLabel: p.categorie_label || '', status: prodStatus(p), price: p.prix == null ? '' : String(p.prix), dims: p.dimensions || '', desc: p.description || '', img: p.image_url || '', home: !!p.accueil, feat: !!p.piece_maitresse, visible: p.visible !== false });
+    const toDraft = (p) => ({ id: p.id, name: p.nom, cat: p.categorie, catLabel: p.categorie_label || '', status: prodStatus(p), price: p.prix == null ? '' : String(p.prix), promo: p.prix_promo ? String(p.prix_promo) : '', dims: p.dimensions || '', desc: p.description || '', img: p.image_url || '', home: !!p.accueil, feat: !!p.piece_maitresse, visible: p.visible !== false });
     v.plist = shown.map((p) => {
       const stl = prodStatus(p), c = PST[stl] || PST['Pièce unique'];
       return {
         name: p.nom + (p.visible === false ? ' (masquée)' : ''), ref: p.id.toUpperCase(), img: p.image_url, catLabel: p.categorie_label || p.categorie, status: stl, sbg: c[0], sfg: c[1],
         priceLabel: p.prix ? fmt(p.prix) : 'À définir', pcolor: p.prix ? '#3E1D13' : '#B8461A',
+        strike: p.prix_promo ? 'line-through' : 'none', pop: p.prix_promo ? '.55' : '1',
+        promoVal: s.pe[p.id] !== undefined ? s.pe[p.id] : (p.prix_promo ? String(p.prix_promo) : ''),
+        promoBd: p.prix_promo ? '#B8461A' : '#E5D4C2',
+        hasPct: !!(p.prix_promo && p.prix), pct: p.prix_promo && p.prix ? '−' + Math.round(100 * (p.prix - p.prix_promo) / p.prix) + ' %' : '',
+        promoInput: (e) => this.setState({ pe: Object.assign({}, this.state.pe, { [p.id]: e.target.value }) }),
+        promoKey: (e) => { if (e.key === 'Enter') e.target.blur(); if (e.key === 'Escape') { const pe = Object.assign({}, this.state.pe); delete pe[p.id]; this.setState({ pe }); } },
+        promoSave: async () => {
+          const raw = this.state.pe[p.id];
+          if (raw === undefined) return;
+          const pe = Object.assign({}, this.state.pe); delete pe[p.id];
+          const n = parseInt(String(raw).replace(/[^0-9]/g, ''), 10);
+          const val = n > 0 ? n : null;
+          if (val === (p.prix_promo || null)) { this.setState({ pe }); return; }
+          if (val && !p.prix) { this.setState({ pe }); this.flash('Ajoutez d’abord le prix normal de cette œuvre.'); return; }
+          if (val && val >= p.prix) { this.setState({ pe }); this.flash('Le prix promo doit être inférieur au prix normal (' + fmt(p.prix) + ').'); return; }
+          if (await this.update('oeuvres', p.id, { prix_promo: val, updated_at: new Date().toISOString() })) {
+            this.setState({ pe, prods: this.state.prods.map((x) => x.id === p.id ? Object.assign({}, x, { prix_promo: val }) : x) });
+            this.flash(val ? 'Promotion appliquée : ' + fmt(val) + ' au lieu de ' + fmt(p.prix) : 'Promotion retirée');
+          } else this.setState({ pe });
+        },
         homeOn: p.accueil ? 'true' : 'false', swbg: p.accueil ? '#B8461A' : '#DCC7B2', swx: p.accueil ? 'translateX(18px)' : 'none',
         toggleHome: async () => {
           const val = !p.accueil;
@@ -732,7 +754,7 @@ class Component extends DCLogic {
     Object.assign(v, {
       drawerOpen: !!s.drawer, d, dHasImg: !!d.img, dErr: s.dErr, dTitle: s.drawer === 'new' ? 'Nouvelle œuvre' : 'Modifier l’œuvre',
       photoLabel: d.img ? 'Changer la photo' : 'Ajouter une photo',
-      dName: upd('name'), dCat: upd('cat'), dStatus: upd('status'), dPrice: upd('price'), dDims: upd('dims'), dDesc: upd('desc'),
+      dName: upd('name'), dCat: upd('cat'), dStatus: upd('status'), dPrice: upd('price'), dPromo: upd('promo'), dDims: upd('dims'), dDesc: upd('desc'),
       dHomeOn: hOn, dHomeBg: hBg, dHomeX: hX, dHome: tog('home'), dFeatOn: fOn, dFeatBg: fBg, dFeatX: fX, dFeat: tog('feat'), dVisOn: vOn, dVisBg: vBg, dVisX: vX, dVis: tog('visible'),
       dFile: (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; this.setState({ dFile: f, d: Object.assign({}, s.d, { img: URL.createObjectURL(f) }) }); },
       dCanDelete: !!s.drawer && s.drawer !== 'new',
@@ -753,8 +775,10 @@ class Component extends DCLogic {
         try {
           const labels = { lamp: 'Lampe de table', sculpt: 'Statue-lampe', mask: 'Masque mural', fig: 'Figurines murales', floor: 'Lampadaire', meuble: 'Mobilier & déco' };
           const n = parseInt(String(d.price).replace(/[^0-9]/g, ''), 10);
+          const pr = parseInt(String(d.promo || '').replace(/[^0-9]/g, ''), 10);
+          if (pr > 0 && !(n > 0 && pr < n)) { this.setState({ busy: false }); this.flash('Le prix promo doit être inférieur au prix normal.'); return; }
           const row = {
-            nom: d.name.trim(), categorie: d.cat, prix: isNaN(n) || n <= 0 ? null : n, dimensions: d.dims.trim() || null, description: d.desc.trim() || null,
+            nom: d.name.trim(), categorie: d.cat, prix: isNaN(n) || n <= 0 ? null : n, prix_promo: pr > 0 ? pr : null, dimensions: d.dims.trim() || null, description: d.desc.trim() || null,
             accueil: !!d.home, piece_maitresse: !!d.feat, visible: !!d.visible,
             statut: d.status === 'Vendue' ? 'vendue' : (d.status === 'Réservée' ? 'reservee' : 'disponible'), updated_at: new Date().toISOString()
           };
